@@ -1,0 +1,7 @@
+{
+  "question": "Which observation suggests damping, and what remains unmeasured?",
+  "sources": {
+    "S1": "Synthetic classroom observation. Peak displacement was 8 cm at release and 5 cm after four oscillations.",
+    "S2": "Synthetic classroom note. The experiment kept the spring and mass fixed. No force sensor was used."
+  }
+}
