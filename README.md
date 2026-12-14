@@ -13,6 +13,22 @@ python -m unittest -v
 
 The hand-written fixture deliberately invents S3 in one answer. The report flags it, lists S1 as shared and shows which answer cited S2. Direct quotes of the form “text” [S1] are matched against that excerpt with normalized whitespace. Try changing just one word inside a quotation.
 
+## Use replay in an automated check
+
+```sh
+python duet.py example-packet.json --replay example-replay.json --check
+```
+
+The bundled example intentionally exits with status `1` because the Kimi draft cites `S3`. Change `[S3]` to `[S2]` in a copy of the replay file and run the same command with that file to compare the result.
+
+| Exit status | Meaning |
+| --- | --- |
+| `0` | No unknown source IDs or unmatched direct quotations were detected. |
+| `1` | At least one cited ID is unknown or one recognized quotation did not match its source. |
+| `2` | Check the command and input files. The check requires offline replay. |
+
+The report still goes to standard output. It contains the drafts, so keep it private when working with your own data. An answer with no citations can pass. This check does not judge completeness or whether a claim follows from a source.
+
 ## Working with your own data
 
 A packet contains a question and an object mapping source IDs to excerpts you may use. A replay contains one answer string under each provider name, deepseek and kimi. SHA-256 identifies the exact question and excerpts independent of JSON key order. A valid source ID or matching quote alone cannot establish that a conclusion follows. IDs must appear as individual bracketed tokens. Other citation styles, indirect quotes, semantic entailment and paper retrieval are outside this tool. The two models run independently; this project distributes no weights.
