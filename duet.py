@@ -46,7 +46,9 @@ def audit(packet, outputs):
         for quote, source_id in QUOTED.findall(answer):
             clean_quote = " ".join(quote.split())
             excerpt = " ".join(packet["sources"].get(source_id, "").split())
-            quotes.append({"quote": quote, "source": source_id, "exact_text_found": clean_quote in excerpt})
+            # An empty string is a substring of every excerpt, even a missing one.
+            matched = bool(clean_quote) and clean_quote in excerpt
+            quotes.append({"quote": quote, "source": source_id, "exact_text_found": matched})
         coverage[provider] = {"cited": sorted(seen & valid), "unknown": sorted(seen - valid),
                               "unused": sorted(valid - seen), "quote_checks": quotes, "answer": answer}
     left, right = (set(item["cited"]) for item in coverage.values())
@@ -86,9 +88,13 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--replay", type=Path, help="saved JSON with deepseek and kimi answer strings")
     group.add_argument("--live", action="store_true", help="send the packet to both paid APIs")
+    parser.add_argument("--check", action="store_true",
+                        help="offline replay only: exit 1 for unknown IDs or unmatched quotes, 0 otherwise")
     for provider in PROVIDERS:
         parser.add_argument("--" + provider + "-model", metavar="MODEL")
     args = parser.parse_args()
+    if args.check and args.live:
+        parser.error("--check requires --replay")
     try:
         packet = json.loads(args.packet.read_text(encoding="utf-8"))
         blob, _ = packet_spec(packet)
@@ -109,6 +115,10 @@ def main():
         if args.live:
             report["requested_models"] = models
         print(json.dumps(report, ensure_ascii=False, indent=2))
+        if args.check:
+            for item in report["responses"].values():
+                if item["unknown"] or any(not row["exact_text_found"] for row in item["quote_checks"]):
+                    raise SystemExit(1)
     except (OSError, TypeError, ValueError) as err:
         parser.exit(2, f"duet: {err}\n")
 
