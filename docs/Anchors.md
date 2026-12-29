@@ -17,14 +17,14 @@ node anchors.cjs examples/resolved.txt examples/resolved.txt new.moved.jsonld --
 
 The first report shows six decisions. Positions refer to [original.txt](../examples/original.txt) and [revised.txt](../examples/revised.txt) after decoding UTF-8 and converting line endings to LF.
 
-| # | Original | Revision | What to inspect |
-| ---: | --- | --- | --- |
-| 1 | Line 2 | Line 2 | The focus note stays in place. |
-| 2 | Line 6 | Line 6 | Character offsets moved. Both lenses kept 30 frames. Only the second occurrence belongs to B. |
-| 3 | Line 8 | Line 8 | The trial now says 18 ms. The unchanged 15 ms on line 15 is a control. |
-| 4 | Line 10 | Lines 12–13 | The same calibration result is split by a newline. |
-| 5 | Line 12 | Lines 10 and 17 | Two identical field notes fit. A reviewer has to identify the right one. |
-| 6 | Line 14 | Absent | The appendix is missing. |
+| # · old line → new line | What to inspect |
+| --- | --- |
+| 1 · 2 → 2 | The focus note stays in place. |
+| 2 · 6 → 6 | Character offsets moved. Both lenses kept 30 frames. Only the second occurrence belongs to B. |
+| 3 · 8 → 8 | The trial now says 18 ms. The unchanged 15 ms on line 15 is a control. |
+| 4 · 10 → 12–13 | A newline splits the same calibration result. |
+| 5 · 12 → 10 or 17 | Two identical field notes fit. A reviewer has to identify the right one. |
+| 6 · 14 → none | The appendix is missing. |
 
 The [reconciled revision](../examples/resolved.txt) is a second synthetic fixture with one field note, the original trial reading and a restored appendix. It still wraps the calibration text. `--verbatim --check` exits 1 for that change. The third command creates a new file. The last command proves the saved highlights can be read against that exact revision.
 
