@@ -19,10 +19,10 @@ class EvidenceTests(unittest.TestCase):
     def run_check(self, answer):
         replay = {"deepseek": answer, "kimi": "[S1]"}
         argv = ["duet.py", "packet.json", "--replay", "replay.json", "--check"]
-        files = [json.dumps(self.packet), json.dumps(replay)]
+        files = [self.packet, replay]
         output = io.StringIO()
         code = 0
-        with patch("sys.argv", argv), patch("duet.Path.read_text", side_effect=files), redirect_stdout(output):
+        with patch("sys.argv", argv), patch("duet.load_json", side_effect=files), redirect_stdout(output):
             try:
                 main()
             except SystemExit as exc:
@@ -39,7 +39,7 @@ class EvidenceTests(unittest.TestCase):
 
     def test_check_rejects_live_before_reading_data(self):
         with patch("sys.argv", ["duet.py", "packet.json", "--live", "--check"]), redirect_stderr(io.StringIO()):
-            with patch("duet.Path.read_text") as read, self.assertRaises(SystemExit) as error:
+            with patch("duet.load_json") as read, self.assertRaises(SystemExit) as error:
                 main()
         self.assertEqual(error.exception.code, 2)
         read.assert_not_called()
@@ -83,3 +83,81 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "HTTP 401"):
             request_answer("deepseek", "model", "packet", "test-key")
         self.assertIsNone(NoRedirect().redirect_request(None, None, 302, "", {}, "https://example.org"))
+
+
+class LocatorTests(unittest.TestCase):
+    def test_first_normalized_match_maps_to_exact_original_source_slice(self):
+        text = "Header\r\n  💡 类别   two\nwords here.\r\n类别 two words"
+        packet = {"question":"Q","sources":{"S1":text}}
+        answer = "Lead\r\n  “类别 two words” [S1]."
+        report = audit(packet,{"deepseek":answer,"kimi":"None"})
+        row = report["responses"]["deepseek"]["quote_checks"][0]
+        self.assertEqual(row["answer_at"],{"line":2,"column":3})
+        place = row["first_match"]
+        self.assertEqual((place["line"],place["column"]),(2,5))
+        self.assertEqual(text[place["start"]:place["end"]],"类别   two\nwords")
+
+    def test_source_coordinates_reconstruct_300_random_whitespace_variants(self):
+        import random
+        rng=random.Random(25)
+        for _ in range(300):
+            words=["sample", "光", "Data", "O₂", "😀"]
+            gaps=["\r\n"," \n\t ","\u2003","  ","\t","\r"]
+            prefix="  preface"+rng.choice(gaps)
+            body="".join(w+rng.choice(gaps) for w in words[:-1])+words[-1]
+            packet={"question":"Q","sources":{"S1":prefix+body+"  end."}}
+            answer='"'+" ".join(words)+'" [S1]'
+            row=audit(packet,{"kimi":answer,"deepseek":"n/a"})["responses"]["kimi"]["quote_checks"][0]
+            point=row["first_match"]
+            self.assertEqual((point["start"],point["end"]),(len(prefix),len(prefix+body)))
+
+    def test_inventory_metadata_only_and_unknown_stay_separate(self):
+        from duet import failed
+        packet={"question":"Q","sources":{"S1":"A"}}
+        hint={"duet_packet_sha256":packet_spec(packet)[1],
+              "sources":{"S1":{"has_excerpt":True},"S2":{"has_excerpt":False}}}
+        outputs={"deepseek":"[S1]","kimi":'“x” [S2] and [S9]'}
+        report=audit(packet,outputs,hint)
+        self.assertTrue(failed(report))
+        row=report["responses"]["kimi"]
+        self.assertEqual(row["unknown"],["S9"])
+        self.assertEqual(row["metadata_only"],["S2"])
+        self.assertIsNone(row["quote_checks"][0]["first_match"])
+        with self.assertRaisesRegex(ValueError,"disagree"):
+            audit({**packet,"question":"Other?"},outputs,hint)
+        with self.assertRaisesRegex(ValueError,"same excerpt IDs"):
+            audit(packet,outputs,{**hint,"sources":{}})
+
+    def test_counts_only_summary_has_no_input_strings_or_fingerprint(self):
+        from duet import counts_only,failed
+        packet={"question":"Q_PRIVATE","sources":{"PRIVATE_ID":"PRIVATE_VALUE"}}
+        outputs={"deepseek":'“PRIVATE_VALUE” [PRIVATE_ID]',"kimi":"PRIVATE_ANSWER"}
+        full=audit(packet,outputs)
+        self.assertFalse(failed(full))
+        self.assertTrue(failed(full,require_citations=True))
+        result=counts_only(full)
+        self.assertNotIn("PRIVATE",json.dumps(result))
+        self.assertNotIn(full["packet_sha256"],json.dumps(result))
+        self.assertEqual(result["responses"]["deepseek"]["unmatched"],0)
+        self.assertEqual(result["responses"]["kimi"]["cited"],0)
+
+    def test_offline_cli_rejects_duplicate_fields_and_requires_citations_on_request(self):
+        from pathlib import Path
+        import subprocess
+        import tempfile
+        import sys
+        root=Path(__file__).parent
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"replay.json"
+            args=[sys.executable,str(root/"duet.py"),str(root/"example-packet.json"),
+                  "--replay",str(path),"--check","--counts-only","--require-citations"]
+            for data,status in [('{"deepseek":"[S1]","kimi":"[S2]"}',0),
+                                ('{"deepseek":"NONE","kimi":"[S2]"}',1),
+                                ('{"deepseek":"[S1]","kimi":"[S2]","kimi":"[S1]"}',2)]:
+                path.write_text(data,encoding="utf-8-sig")
+                result=subprocess.run(args,capture_output=True,text=True)
+                self.assertEqual(result.returncode,status,result.stderr)
+                if status == 2:
+                    self.assertEqual(result.stdout,"")
+                else:
+                    self.assertIn("duet.citation-counts.v1",result.stdout)
