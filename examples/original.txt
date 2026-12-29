@@ -1,0 +1,14 @@
+Optics lab · bench record
+Lens A. The focus stayed sharp. No refocus was needed.
+
+Control run. Exposure was 15 ms. The frame was saved.
+
+Lens B. Thirty frames were kept. Noise was low.
+
+Trial run. Exposure was 15 ms. The lamp was steady.
+
+Calibration. The scale reads 20 micrometres. Read the center line.
+
+Field note. Inspect the baseline. Repeat tomorrow.
+
+Appendix. The spare lamp was blue. Check the label.

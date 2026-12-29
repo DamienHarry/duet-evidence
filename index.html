@@ -1,0 +1,1677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Review quotes and highlights across two plain-text editions. Check context, repeated lines and changed values. Local Web Annotation JSON-LD import and export.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OR3bFO4TF+3GxpF7kOKHHGzg9yL/7/M25M04ygj33XM='; style-src 'sha256-d9+f7G0CCS38/VKPcC+YG+1cT/vmybYgaNX5SlVhUNs='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Duet Evidence · Quote review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23164d47'/%3E%3Cpath fill='%23fffdf7' d='M8 11h10v11l-7 8-3-2 5-7H8zm14 0h10v11l-7 8-3-2 5-7h-5z'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f6f7f3;--card:#fff;--ink:#192f30;--muted:#586a6a;--line:#d9e1dc;
+  --teal:#164d47;--tealDeep:#0b3c38;--tealSoft:#e6f4ee;--tealText:#16584a;
+  --gold:#875209;--lightGold:#fff3d7;--clay:#983b24;--lightClay:#fff1eb;
+  --mono:ui-monospace,Consolas,"Liberation Mono",monospace;
+  --book:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3,strong{font-weight:670}
+h1{font:600 clamp(30px,3.3vw,42px)/1.11 var(--book);letter-spacing:-.042em}
+:lang(zh) h1{font-family:inherit;letter-spacing:-.025em;font-weight:720}
+h2,.heading{font-size:19px;line-height:1.3;letter-spacing:-.022em;font-weight:680}
+h3{font-size:14px}
+.frame{width:min(1180px,calc(100% - 68px));margin:auto}
+.flex{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header{background:white;border-bottom:1px solid var(--line)}
+.nav,.hero,.sample,.reviewTop,.listHead,.panelNav,.inputHead,.columns .sheet > .flex,.subhead,.pager,.export,footer{justify-content:space-between}
+.nav{min-height:70px}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;color:var(--teal);font-weight:730;letter-spacing:-.04em;white-space:nowrap}
+.brand svg{width:36px;height:36px}
+.navtools{gap:12px}
+.private{font-size:13px;color:var(--tealText);font-weight:600;padding-right:6px}
+.private:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#26826c;margin:0 8px 2px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,textarea{border:1px solid #b7c6c0;background:#fff;min-width:0;max-width:100%;border-radius:8px}
+button{padding:9px 15px;line-height:1.36;min-height:40px;font-size:14px;font-weight:610;cursor:pointer;overflow-wrap:anywhere}
+button:hover:enabled{background:#f0f5f1;border-color:#7b9890}
+button:active:enabled{transform:translateY(1px)}
+button:disabled{color:#65746f;background:#edf1ef;border-color:#dfe6e1;cursor:default}
+button.main{background:var(--teal);border-color:var(--teal);color:white}
+button.main:hover:enabled{background:var(--tealDeep);border-color:var(--tealDeep)}
+button.main:disabled{color:#546962;background:#e4eae6;border-color:#e4eae6}
+button.textBtn{border-color:transparent;color:var(--teal);background:transparent;padding-inline:8px}
+button.textBtn:disabled{color:var(--muted)}
+button.textBtn:hover:enabled{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+button.soft{background:var(--tealSoft);color:var(--tealText);border-color:#cae3d7}
+button.soft:hover:enabled{background:#d6ebdf}
+button.soft:disabled{color:var(--muted);background:#eef1ef;border-color:var(--line)}
+.nav button{font-size:13px;min-height:36px;padding-block:7px}
+:focus-visible{outline:3px solid #2d66a4;outline-offset:3px}
+button,a,summary,.toggle{touch-action:manipulation}
+a,summary{color:var(--teal);font-weight:630;text-underline-offset:3px}
+.hero{padding:33px 0 27px;gap:21px}
+.hero p{color:var(--muted);max-width:75ch;margin-top:8px}
+.sample{border-top:1px solid #cdded5;border-bottom:1px solid #cdded5;padding:12px 0;gap:12px}
+.sample strong{font-size:14px;font-weight:580}
+.tag{color:var(--tealText);background:#dfefe6;border-radius:5px;letter-spacing:.06em;font-size:11px;padding:5px 8px;font-weight:720}
+.tabs{display:flex;gap:3px;padding:4px;background:#e6ebe6;border-radius:10px}
+.tabs button{color:#435654;min-height:32px;border:0;background:transparent;padding:7px 13px;font-size:13px;flex:1 0 auto}
+.tabs button[aria-pressed=true]{color:var(--tealDeep);background:white;box-shadow:0 1px 3px #19393320}
+.tabs button:hover:enabled{background:#f8fcfa}
+#error,#actionError,#loading{padding:12px 14px;margin-top:16px;background:var(--lightClay);color:var(--clay);border-radius:9px;overflow-wrap:anywhere}
+#loading{color:var(--tealText);background:var(--tealSoft)}
+.sheet{min-width:0;background:var(--card);border-radius:15px;border:1px solid var(--line);box-shadow:0 2px 3px #17342b04;padding:23px}
+.reviewTop{margin:15px 0;gap:8px}
+#totals{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:15px;font-weight:600}
+#totals span{white-space:nowrap}
+#totals b{font-size:21px;line-height:1.25;vertical-align:-1px;letter-spacing:-.025em;margin-right:6px;font-weight:680}
+#totals .ok{color:var(--tealText)}
+#totals .attention{color:var(--clay)}
+.settings{gap:20px}
+.toggle{display:flex;align-items:center;gap:8px;cursor:pointer;color:#3e5351;font-size:14px;min-height:35px}
+input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--teal)}
+.reader{display:grid;grid-template-columns:minmax(303px,.71fr) minmax(0,1.43fr);gap:20px;align-items:start}
+#listPanel{padding:20px 15px 15px}
+.listHead{padding:1px 6px 14px}
+#listSize,#index,#otherSize{color:var(--muted);font:13px/1.4 var(--mono)}
+#listSize{padding:3px 8px;background:#eff3ef;border-radius:6px}
+#filters{margin:0 3px 11px}
+#filters button{padding-inline:7px}
+#rows{display:grid;gap:4px;max-height:607px;overflow:auto;padding:5px;scrollbar-width:thin;scrollbar-color:#c6d2cd #f8faf8}
+.row{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:7px;row-gap:4px;text-align:left;align-content:center;padding:10px 11px;border:1px solid transparent;border-bottom-color:#e9eeeb;border-radius:8px;min-height:68px;line-height:1.38;font-size:14px;font-weight:570}
+.row:focus-visible{outline-offset:-2px}
+.row .number{grid-row:1/3;color:#647774;font:12px/1.75 var(--mono)}
+.row .clip{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.row .rowState{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tealText)}
+.row .rowState:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.row[data-tone=issue] .rowState{color:var(--clay)}
+.row[data-tone=review] .rowState{color:var(--gold)}
+.row[aria-current=true],.row[aria-current=true]:hover:enabled{background:#eef6f1;border:1px solid #94b6a5;box-shadow:inset 3px 0 0 var(--teal);color:var(--tealDeep)}
+.row[aria-current=true][data-tone=issue]{background:#fff5ee;border-color:#dfb29d;box-shadow:inset 3px 0 0 #ad4e2e;color:#763720}
+.navHelp,#noItems{padding:11px 7px 1px}
+#panel{padding:20px 25px 23px;scroll-margin-top:12px}
+#compactPicker{display:none}
+.panelNav{margin-bottom:12px}
+.arrows{gap:6px}
+.arrows button{font-size:18px;line-height:1.1;min-height:34px;min-width:37px;padding:5px 8px}
+.statusLine{gap:9px 13px}
+#title{font-size:24px;letter-spacing:-.03em}
+.badge{display:inline-block;border-radius:6px;font-size:12px;background:var(--tealSoft);color:var(--tealText);font-weight:670;line-height:1.5;padding:4px 9px}
+#panel[data-tone=issue] .badge{color:var(--clay);background:var(--lightClay)}
+#panel[data-tone=review] .badge{color:var(--gold);background:var(--lightGold)}
+#reason{font-size:15px;color:#455d5a;line-height:1.58;margin:10px 0 18px;max-width:77ch}
+.excerpt,.candidate{border:1px solid #dfe6e0;background:#fafbf8;border-radius:10px;overflow-wrap:anywhere}
+.excerpt{padding:14px 17px 15px;margin-top:10px}
+.excerpt h3,.candidate h4{margin:0;color:#52645f;font-weight:610;font-size:13px;letter-spacing:.01em}
+blockquote{font:18px/1.68 var(--book);margin-top:7px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+mark{background:#ffedb1;color:#413714;border-radius:2px;padding:2px 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#newBlock{background:#f3faf6;border-color:#c8e3d4}
+#newBlock mark{background:#ceebd9;color:#164d36}
+#newBlock.hint{background:#fff8f4;border-color:#edd3c4}
+#newBlock.hint mark{background:#ffe1ce;color:#632b10}
+mark strong{color:#712419;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#flags:not(:empty){margin-top:13px;color:var(--gold);font-size:14px}
+#other{margin-top:20px}
+.subhead{margin-bottom:9px}
+#hits{display:grid;gap:8px}
+.candidate{padding:11px 15px;background:#fff}
+.candidate blockquote{font-size:16px;line-height:1.5;margin-top:4px}
+.candidate h4{color:var(--muted);font-size:12.5px}
+.candidate mark{background:#edf0ec;color:#32413f}
+.candidate button,.pager button{font-size:13px;min-height:34px;margin-top:9px;padding:7px 10px}
+.manualBar{margin-top:17px}
+.manualBar button{font-size:13px;min-height:36px;padding-block:7px}
+#manualBox{margin-top:15px;padding-top:17px;border-top:1px solid var(--line)}
+#selection{margin:10px 0;color:#415950;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+#selection[data-error=true]{color:var(--clay)}
+#manualBox .flex{justify-content:flex-end}
+.export{background:#e8efe9;margin-top:18px;border:1px solid #d2e0d8;border-radius:13px;padding:17px 21px}
+.exportText{flex:1 1 330px}
+.exportText strong{font-size:16px}
+.exportText p{color:#455e56;font-size:14px;margin-top:3px}
+.privacy,.info,#markStatus,.notes p{font-size:13.5px;line-height:1.57;color:var(--muted)}
+.privacy{margin:14px 0 0}
+.privacy+.privacy{margin-top:3px}
+
+.inputHead{margin:12px 0 5px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:15px;align-items:start}
+.heading{display:flex;align-items:center;gap:8px;font-size:17px}
+.step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tealSoft);color:var(--tealText);font-size:13px}
+textarea{display:block;resize:vertical;background:#fbfcf8;padding:13px 14px;width:100%;line-height:1.65;min-height:155px;margin:14px 0 10px;tab-size:4}
+textarea::placeholder{color:#63756c;opacity:1}
+textarea::selection{background:#ffe7a5;color:#392e12}
+.columns .sheet > .inputActions{justify-content:flex-start;margin-top:16px}
+#markStatus{margin-top:14px}
+#markList{display:grid;max-height:262px;overflow:auto;gap:3px;scrollbar-width:thin}
+#markList:not(:empty){padding:5px}
+.markEntry{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.markEntry button{text-align:left;font-size:13.5px;min-height:35px;padding:6px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.markEntry button:last-child{font-size:12px;color:var(--clay)}
+.guideBox{background:#eff5f0;border-radius:10px;color:#3a514c;padding:16px 18px;margin:19px 0 15px;font-size:14px;line-height:1.58}
+.guideBox p,#ready,#manualTip,.notes p{margin-top:8px}
+#review{width:100%}
+summary{cursor:pointer;min-height:39px;line-height:1.55;padding:10px 0}
+#help{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0 15px;padding:5px 0}
+.notes{gap:30px;margin:5px 0 18px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e8eee9;padding:11px;border-radius:7px;line-height:1.65;font:13px/1.55 var(--mono)}
+footer{font-size:13px;color:var(--muted);padding:6px 0 31px}
+footer p{max-width:74ch}
+@media(max-width:1120px){
+  .frame{width:calc(100% - 38px)}
+  .reader{gap:15px;grid-template-columns:minmax(285px,.75fr) minmax(0,1.33fr)}
+  #panel,.sheet{padding:18px}
+  .hero{padding:26px 0 21px;gap:13px}
+  .hero p{font-size:14px}
+  #listPanel{padding-inline:10px}
+  #title{font-size:22px}
+  .settings{gap:10px}
+  .tabs button{padding-inline:9px}
+  .row{padding-inline:8px;grid-template-columns:19px minmax(0,1fr)}
+  .export{padding:15px 17px}
+}
+@media(max-width:850px){
+  .frame{width:min(720px,calc(100% - 32px))}
+  .nav{min-height:60px}
+  .private{display:none}
+  .columns{grid-template-columns:minmax(0,1fr);gap:14px}
+  .columns .sheet{padding:18px}
+  .reader{display:flex;flex-direction:column;align-items:stretch}
+  .navHelp{display:none}
+  #compactPicker{display:block;flex:1;min-width:95px;max-width:calc(100% - 100px);padding:8px;background:white;font-weight:600}
+  #index{display:none}
+  .reviewTop{margin-block:14px}
+  #totals b{font-size:19px}
+  .settings{gap:16px}
+  #rows{max-height:385px}
+  #listPanel{padding:16px 11px 10px}
+  .row{padding-block:7px;min-height:61px}
+  h1{font-size:32px}
+  .hero .flex{gap:8px;flex-direction:row-reverse}
+  .sample .tabs{flex-basis:100%}
+  #filters button,.sample button{flex:1 1 auto}
+  footer p{max-width:none}
+}
+@media(max-width:540px){
+  .frame{width:calc(100% - 24px)}
+  .brand{gap:7px;font-size:18px}
+  .brand svg{width:30px;height:30px}
+  .nav{min-height:57px;gap:5px}
+  .navtools{gap:4px}
+  .nav button{min-height:32px;font-size:12px;padding:5px 7px}
+  .hero{padding:19px 0 15px}
+  h1{font-size:28px}
+  .hero p{line-height:1.5}
+  .sample{gap:9px;padding-block:10px}
+  .sample strong{font-size:13px}
+  .tabs{gap:1px;padding:3px}
+  button{min-height:38px;font-size:13.5px;padding:9px 11px}
+  .tabs button{padding:6px 7px;font-size:12.5px;min-height:34px}
+  .reviewTop{gap:4px;margin:11px 0 8px}
+  #totals{font-size:13px;gap:6px 13px}
+  #totals b{margin-right:4px;font-size:18px}
+  .settings{flex:1 1 100%;justify-content:space-between;gap:5px}
+  .settings button,.toggle{min-height:34px;padding-block:4px;font-size:13px}
+  .settings .textBtn{padding-right:4px}
+  .sheet,#panel,.columns .sheet{padding:15px 13px;border-radius:12px}
+  #title{font-size:20px}
+  .badge{font-size:11.5px}
+  .statusLine{gap:6px 9px}
+  .panelNav{gap:8px;margin-bottom:15px}
+  #reason{font-size:14px;line-height:1.55;margin:9px 0 13px}
+  .excerpt,.candidate{padding:10px 12px}
+  .excerpt h3{font-size:12px}
+  blockquote{font-size:17px;line-height:1.53;margin-top:6px}
+  .manualBar{gap:4px}
+  .export{padding:14px}
+  .exportButtons{width:100%;gap:7px}
+  .exportButtons button{flex:1 1 auto;min-width:38%}
+  .columns .sheet > .flex,.inputActions{gap:7px}
+  .heading{font-size:16px}
+  .privacy,.info,#markStatus,.notes p{font-size:13px}
+  select,textarea{font-size:16px}
+  #compactPicker{padding:7px 5px}
+  .guideBox{padding:13px}
+}
+@media(max-width:365px){
+  .frame{width:calc(100% - 18px)}
+  .brand{font-size:16px;gap:6px}
+  .brand svg{width:27px;height:27px}
+  .navtools{gap:1px}
+  .nav button{padding:6px 5px}
+  h1{font-size:26px}
+  #totals{font-size:12.5px;gap:5px 9px}
+  #totals b{font-size:16px}
+  .tabs button{font-size:12px;padding-inline:5px}
+  #panel,.columns .sheet{padding:13px 11px}
+  .arrows button{min-width:33px}
+  #compactPicker{max-width:calc(100% - 84px)}
+  button,.manualBar button,.settings button{font-size:12.5px;padding-inline:8px}
+  .export{padding-inline:11px}
+  .exportButtons button{padding-inline:6px}
+}
+@media(forced-colors:active){
+  .row[aria-current=true],button[aria-pressed=true],mark{outline:2px solid Highlight;outline-offset:-3px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="frame flex nav">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="currentColor"/><path fill="#fffdf7" d="M8 11h10v11l-7 8-3-2 5-7H8zm14 0h10v11l-7 8-3-2 5-7h-5z"/></svg>
+      Duet Evidence
+    </div>
+    <div class="flex navtools">
+      <span class="private" data-l="local"></span>
+      <button id="lang" class="textBtn">中文</button>
+      <button id="offline" data-l="offline"></button>
+    </div>
+  </div>
+</header>
+
+<main class="frame">
+  <div class="hero flex">
+    <div>
+      <h1 data-l="title"></h1>
+      <p data-l="intro"></p>
+    </div>
+    <div class="flex">
+      <button id="example" class="textBtn" data-l="example"></button>
+      <button id="new" class="main" data-l="start"></button>
+    </div>
+  </div>
+
+  <div class="sample flex" id="sample">
+    <div class="flex"><span class="tag" data-l="try"></span><strong data-l="optics"></strong></div>
+    <div class="tabs" role="group" data-aria="edition">
+      <button id="demoRevised" data-example="revised" data-l="revised"></button>
+      <button id="demoResolved" data-example="resolved" data-l="resolved"></button>
+      <button id="demoSame" data-example="original" data-l="unchanged"></button>
+    </div>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <p id="loading" role="status" data-l="reading" hidden></p>
+
+  <section id="editor" hidden>
+    <div class="flex inputHead">
+      <h2 data-l="your"></h2>
+      <button class="textBtn" id="reset" data-l="reset"></button>
+    </div>
+    <p class="info" data-l="format"></p>
+    <div class="columns">
+      <section class="sheet">
+        <div class="flex">
+          <label for="original" class="heading"><span class="step">1</span><span data-l="original"></span></label>
+          <button id="openOriginal" data-l="open"></button>
+          <input type="file" id="originalFile" accept=".txt,.md,text/plain" hidden>
+        </div>
+        <textarea id="original" data-hint="hintA" aria-describedby="editTip" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9"></textarea>
+        <p id="editTip" class="info" data-l="editTip"></p>
+        <div class="flex inputActions">
+          <button id="add" class="soft" data-l="add"></button>
+          <button id="openMarks" data-l="openMarks"></button>
+          <input type="file" id="marksFile" accept=".json,.jsonld,application/json,application/ld+json" hidden>
+        </div>
+        <p id="markStatus" role="status"></p>
+        <div id="markList"></div>
+        <button id="saveOriginal" class="textBtn" data-l="exportOriginal" disabled></button>
+      </section>
+      <section class="sheet">
+        <div class="flex">
+          <label for="revision" class="heading"><span class="step">2</span><span data-l="revision"></span></label>
+          <button id="openRevision" data-l="open"></button>
+          <input type="file" id="revisionFile" accept=".txt,.md,text/plain" hidden>
+        </div>
+        <textarea id="revision" data-hint="hintB" autocomplete="off" spellcheck="false" autocapitalize="off" rows="9"></textarea>
+        <p class="info" data-l="lineEnd"></p>
+        <div class="guideBox">
+          <h3 data-l="notes"></h3>
+          <p data-l="importHelp"></p>
+          <p data-l="originalPrivacy"></p>
+        </div>
+        <button id="review" class="main" data-l="review" disabled></button>
+        <p class="info" id="ready" role="status"></p>
+      </section>
+    </div>
+  </section>
+
+  <section id="reviewPanel" data-aria="report" hidden>
+    <div class="reviewTop flex">
+      <div id="totals" role="status"></div>
+      <div class="flex settings">
+        <label class="toggle"><input id="strict" type="checkbox"><span data-l="strict"></span></label>
+        <button class="textBtn" id="edit" data-l="edit"></button>
+      </div>
+    </div>
+    <div class="reader" id="reader">
+      <section id="listPanel" class="sheet">
+        <div class="flex listHead">
+          <h2 id="listTitle" data-l="highlights"></h2>
+          <span id="listSize"></span>
+        </div>
+        <div id="filters" role="group" data-aria="filter" class="tabs">
+          <button id="all" data-filter="all"></button>
+          <button id="todo" data-filter="todo"></button>
+          <button id="placed" data-filter="placed"></button>
+        </div>
+        <p id="noItems" class="info" data-l="noItems" hidden></p>
+        <div id="rows" aria-labelledby="listTitle" role="group"></div>
+        <p class="info navHelp" data-l="nav"></p>
+      </section>
+      <article id="panel" class="sheet" tabindex="-1" aria-labelledby="title">
+        <div class="flex panelNav">
+          <span id="index"></span>
+          <select id="compactPicker" data-aria="choose"></select>
+          <div class="flex arrows">
+            <button id="previous" data-aria="previous">←</button>
+            <button id="next" data-aria="next">→</button>
+          </div>
+        </div>
+        <div id="detail">
+          <div class="flex statusLine">
+            <h2 id="title" aria-live="polite"></h2>
+            <span class="badge" id="tag"></span>
+          </div>
+          <p id="reason"></p>
+          <div class="excerpt" id="oldBlock">
+            <h3 id="oldMeta"></h3>
+            <blockquote id="old"></blockquote>
+          </div>
+          <div class="excerpt" id="newBlock">
+            <h3 id="newMeta"></h3>
+            <blockquote id="now"></blockquote>
+          </div>
+          <p id="flags"></p>
+          <div id="other" hidden>
+            <div class="flex subhead">
+              <h3 id="otherTitle"></h3>
+              <span id="otherSize"></span>
+            </div>
+            <div id="hits"></div>
+            <div class="flex pager" id="pager" hidden>
+              <button id="hitPrev" data-l="prior"></button>
+              <button id="hitNext" data-l="more"></button>
+            </div>
+          </div>
+          <div class="flex manualBar">
+            <button id="manual" class="soft" aria-controls="manualBox" aria-expanded="false" data-l="manual"></button>
+            <button id="undo" class="textBtn" data-l="undo" hidden></button>
+          </div>
+          <section id="manualBox" hidden>
+            <label for="passage" class="heading" data-l="manualTitle"></label>
+            <p class="info" id="manualTip" data-l="manualTip"></p>
+            <textarea aria-describedby="manualTip" id="passage" rows="8" readonly spellcheck="false"></textarea>
+            <p id="selection" role="status"></p>
+            <div class="flex">
+              <button id="cancel" data-l="cancel"></button>
+              <button id="confirm" class="main" data-l="confirm" disabled></button>
+            </div>
+          </section>
+          <p id="actionError" role="alert" hidden></p>
+        </div>
+      </article>
+    </div>
+    <div class="flex export">
+      <div class="exportText"><strong id="decision"></strong><p id="rule"></p></div>
+      <div class="flex exportButtons">
+        <button id="saveCounts" data-l="counts"></button>
+        <button id="savePage" class="main" data-l="savePage" disabled></button>
+      </div>
+    </div>
+    <p class="privacy" data-l="privacy"></p>
+    <p class="privacy" data-l="countsPrivacy"></p>
+  </section>
+
+  <details id="help">
+    <summary data-l="help"></summary>
+    <div class="columns notes">
+      <div>
+        <h3 data-l="evidence"></h3>
+        <p data-l="explain"></p>
+        <p data-l="skip"></p>
+        <p data-l="boundary"></p>
+      </div>
+      <div>
+        <h3 data-l="cli"></h3>
+        <p data-l="cliIntro"></p>
+        <pre tabindex="0" role="region" data-aria="cli">node anchors.cjs original.txt revised.txt highlights.jsonld --check</pre>
+        <p data-l="cliExit"></p>
+        <p data-l="python"></p>
+      </div>
+    </div>
+  </details>
+  <footer class="flex">
+    <p data-l="footer"></p>
+    <a href="https://github.com/DamienHarry/duet-evidence" target="_blank" rel="noopener noreferrer" data-l="github"></a>
+  </footer>
+</main>
+<script>
+/*
+MIT License
+
+Copyright (c) 2026 DamienHarry
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+(() => {
+"use strict";
+/* Duet Evidence · relocate local plain-text highlights across revisions. MIT. */
+"use strict";
+const Anchor = (() => {
+  const limits = Object.freeze({
+    text: 2_000_000, json: 4_000_000, count: 120, quote: 4096, context: 512,
+    totalQuote: 180_000, work: 120_000_000, candidates: 20_000, nearby: 32
+  });
+  const messages = {
+    input: ["Use nonempty UTF-8 plain text. Remove invalid characters.", "请输入非空的 UTF-8 纯文本，移除无效字符。"],
+    size: ["Use up to 2 MB per text and 4 MB for the annotations.", "两版原文各限 2 MB，标注文件限 4 MB。"],
+    json: ["Use valid annotation JSON with distinct keys and at most 64 levels.", "请使用有效的标注 JSON，键名不能重复，嵌套最多 64 层。"],
+    shape: ["Choose a Web Annotation, an AnnotationPage or a list of highlights from one source.", "请选择一条网页标注、一个标注页或来自同一篇原文的标注列表。"],
+    source: ["These highlights point to different documents or the wrong original. Check the source.", "标注来自不同文档，或与原版不一致，请核对来源。"],
+    context: ["The saved quote, position or surrounding text disagrees with the original.", "保存的引文、位置或上下文与原版不一致。"],
+    selector: ["Use one text quote or text position per highlight. Other selector types alone are unsupported.", "每条标注需包含引文或字符位置。暂不支持仅含其他定位方式的标注。"],
+    duplicate: ["The same range is marked twice. Keep one copy.", "同一区间被重复标注，请保留一份。"],
+    ambiguous: ["More than one passage in the original fits. Add a verified position or more context.", "原版有多处匹配。请补充可靠位置或更多上下文。"],
+    range: ["Select whole characters in the original, with up to 4,096 code points and no outer whitespace.", "请在原版选择完整的字符，首尾不能有空白，最多 4,096 个码点。"],
+    short: ["Select some text in the original first.", "请先在原版中选中文字。"],
+    amount: ["Use 1–120 highlights, up to 180,000 code points in total.", "支持 1 至 120 条标注，选中文字总计最多 18 万个码点。"],
+    work: ["This comparison is too large or too repetitive. Use a smaller text or fewer, longer quotes.", "对比规模过大或重复太多，请缩短文档、减少标注或选取更长的引文。"],
+    digest: ["A secure browser context with local SHA-256 is needed for the file identifier.", "文件标识需要支持本地 SHA-256 的安全浏览器环境。"],
+    strict: ["In verbatim mode the selected text must exactly match the original.", "逐字模式下，新选的文字必须与原引文完全一致。"],
+    unresolved: ["Resolve every highlight before exporting. No partial file was created.", "请先解决全部标注。没有生成不完整的文件。"]
+  };
+
+  class Problem extends Error {
+    constructor(code, item = 0) {
+      super(messages[code][0] + (item ? " Highlight " + item + "." : ""));
+      this.code = code;
+      this.item = item;
+    }
+    format(zh = false) {
+      return messages[this.code][+zh] + (this.item ? (zh ? " 第 " + this.item + " 条标注。" : " Highlight " + this.item + ".") : "");
+    }
+  }
+  const check = (ok, code, item) => { if (!ok) throw new Problem(code, item); };
+  const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const object = obj => !!obj && typeof obj === "object" && !Array.isArray(obj);
+  const encoder = new TextEncoder();
+  const bytes = s => encoder.encode(s).length;
+  const clean = s => typeof s === "string" && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ud800-\udfff]/u.test(s);
+  const space = /[\p{White_Space}]+/gu;
+  const fold = raw => raw.replace(space, " ");
+  const trimmed = text => {
+    let first = 0, end = text.length;
+    while (first < end && /\p{White_Space}/u.test(text[first])) first++;
+    while (end > first && /\p{White_Space}/u.test(text[end - 1])) end--;
+    return text.slice(first, end);
+  };
+  const length = text => Array.from(text).length;
+  const lines = s => s.replace(/\r\n?/g, "\n");
+  function decode(data, kind = "text") {
+    check(data.byteLength <= limits[kind], "size");
+    try { return new TextDecoder("utf-8", {fatal:true, ignoreBOM:true}).decode(data); }
+    catch { throw new Problem(kind === "json" ? "json" : "input"); }
+  }
+
+  // JSON.parse is the syntax authority. Scan validated JSON once more so
+  // escaped duplicates cannot silently replace an earlier position or quote.
+  function parseJSON(raw) {
+    check(typeof raw === "string" && raw.length <= limits.json && bytes(raw) <= limits.json, "size");
+    const text = raw.replace(/^\uFEFF/, "");
+    let data;
+    try {data = JSON.parse(text);} catch {throw new Problem("json");}
+    const stack = [];
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === "[" || c === "{") {
+        check(stack.length < 64, "json");
+        stack.push(c === "{" ? new Set() : null);
+      } else if (c === "}" || c === "]") stack.pop();
+      else if (c === '"') {
+        const begin = i;
+        while (text[++i] !== '"') if (text[i] === "\\") i++;
+        let j = i + 1;
+        while (j < text.length && /\s/.test(text[j])) j++;
+        if (text[j] === ":") {
+          const key = JSON.parse(text.slice(begin, i + 1));
+          const keys = stack[stack.length - 1];
+          check(!keys.has(key), "json");
+          keys.add(key);
+        }
+      }
+    }
+    return data;
+  }
+
+  function lower(list, value) {
+    let lo = 0, hi = list.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (list[mid] < value) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  // Web Annotation positions count Unicode code points. DOM selection
+  // offsets count UTF-16 units. A second mapping folds whitespace for search
+  // only. Each result is returned in positions from the actual plain text.
+  function prepare(raw) {
+    check(typeof raw === "string" && raw.length <= limits.text && bytes(raw) <= limits.text, "size");
+    const text = lines(raw.replace(/^\uFEFF/, ""));
+    check(clean(text) && !text.startsWith("\uFEFF") && /\P{White_Space}/u.test(text), "input");
+    const points = new Uint32Array(text.length + 1);
+    const row = [0];
+    let n = 0;
+    for (let i = 0; i < text.length;) {
+      points[n++] = i;
+      if (text[i] === "\n") row.push(n);
+      i += text.codePointAt(i) > 65535 ? 2 : 1;
+    }
+    points[n] = text.length;
+    const units = points.subarray(0, n + 1);
+    const point = unit => {
+      const at = lower(units, unit);
+      check(Number.isSafeInteger(unit) && at <= n && units[at] === unit, "range");
+      return at;
+    };
+    const slice = (start, end) => text.slice(units[Math.max(0, start)], units[Math.min(n, end)]);
+    const at = start => {
+      const line = lower(row, start + 1);
+      return {line, column: start - row[line - 1] + 1};
+    };
+    const search = fold(text);
+    const map = new Uint32Array(search.length + 1);
+    let i = 0, u = 0;
+    for (const match of text.matchAll(space)) {
+      while (u < match.index) map[i++] = u++;
+      map[i++] = u;
+      u += match[0].length;
+    }
+    while (u <= text.length) map[i++] = u++;
+    return {text, size:n, search, point, slice, at, unit:i => units[i], original:i => point(map[i])};
+  }
+
+  function validateRange(doc, start, end) {
+    check(Number.isSafeInteger(start) && Number.isSafeInteger(end) &&
+      start >= 0 && end <= doc.size && start < end && end - start <= limits.quote, "range");
+    const exact = doc.slice(start, end);
+    check(trimmed(exact) === exact, "range");
+    return exact;
+  }
+  function mark(doc, start, end) {
+    const exact = validateRange(doc, start, end);
+    // Avoid leaking text from neighboring paragraphs into a new highlight.
+    const edge = /\n[ \t]*\n/;
+    const prefix = doc.slice(start - limits.nearby, start).split(edge).pop();
+    const suffix = doc.slice(end, end + limits.nearby).split(edge)[0];
+    return {start, end, exact, prefix, suffix};
+  }
+  function selection(doc, startUnit, endUnit) {
+    let start = doc.point(startUnit), end = doc.point(endUnit);
+    while (start < end && /\p{White_Space}/u.test(doc.slice(start, start + 1))) start++;
+    while (end > start && /\p{White_Space}/u.test(doc.slice(end - 1, end))) end--;
+    check(start < end, "short");
+    return mark(doc, start, end);
+  }
+
+  function verify(doc, mark) {
+    check(object(mark), "selector");
+    const {start, end, exact, prefix, suffix} = mark;
+    check(validateRange(doc, start, end) === exact, "context");
+    for (const side of [prefix, suffix]) {
+      check(clean(side) && side.length <= limits.context * 2 && length(side) <= limits.context, "selector");
+    }
+    check(doc.slice(start - length(prefix), start) === prefix &&
+      doc.slice(end, end + length(suffix)) === suffix, "context");
+    return mark;
+  }
+  function numbered(n, fn) {
+    try {return fn();}
+    catch (error) {
+      if (error instanceof Problem) throw new Problem(error.code, n);
+      throw error;
+    }
+  }
+  function validated(doc, marks) {
+    check(Array.isArray(marks) && marks.length && marks.length <= limits.count, "amount");
+    const known = new Set();
+    let total = 0;
+    return marks.map((m, i) => numbered(i + 1, () => {
+      const item = verify(doc, m);
+      const key = item.start + "-" + item.end;
+      check(!known.has(key), "duplicate");
+      known.add(key);
+      total += item.end - item.start;
+      check(total <= limits.totalQuote, "amount");
+      return item;
+    }));
+  }
+
+  // Linear-time substring enumeration, including overlaps. Limit the work
+  // and fail as a whole instead of silently truncating a repetitive document.
+  function budget() {
+    let left = limits.work, positions = limits.candidates;
+    return {
+      scan(n) { left -= n; check(left >= 0, "work"); },
+      match() { check(--positions >= 0, "work"); }
+    };
+  }
+  function* occurrences(text, pattern, cost) {
+    check(pattern && pattern.length, "range");
+    cost.scan(text.length + pattern.length);
+    const failure = new Uint32Array(pattern.length);
+    for (let i = 1, j = 0; i < pattern.length; i++) {
+      while (j && pattern[i] !== pattern[j]) j = failure[j - 1];
+      if (pattern[i] === pattern[j]) j++;
+      failure[i] = j;
+    }
+    for (let i = 0, j = 0; i < text.length; i++) {
+      while (j && text[i] !== pattern[j]) j = failure[j - 1];
+      if (text[i] === pattern[j]) j++;
+      if (j === pattern.length) {
+        cost.match();
+        yield i - j + 1;
+        j = failure[j - 1];
+      }
+    }
+  }
+
+  function toMark(doc, quote, position, cost) {
+    check(quote || position, "selector");
+    let prefix, suffix, start, end;
+    if (position) {
+      ({start, end} = position);
+      validateRange(doc, start, end);
+    }
+    if (!quote) return mark(doc, start, end);
+    check(clean(quote.exact) && quote.exact.length && quote.exact.length <= limits.quote * 2, "selector");
+    const value = lines(quote.exact);
+    const side = key => {
+      if (!own(quote, key)) return "";
+      const s = quote[key];
+      check(clean(s) && s.length <= limits.context * 2 && length(lines(s)) <= limits.context, "selector");
+      return lines(s);
+    };
+    prefix = side("prefix");
+    suffix = side("suffix");
+    if (!position) {
+      for (const found of occurrences(doc.text, value, cost)) {
+        if (!doc.text.endsWith(prefix, found) || !doc.text.startsWith(suffix, found + value.length)) continue;
+        check(start === undefined, "ambiguous");
+        start = doc.point(found);
+        end = doc.point(found + value.length);
+      }
+      check(start !== undefined, "context");
+    }
+    verify(doc, {start, end, exact:value, prefix, suffix});
+    // Keep the provided context. If both sides are absent we can derive
+    // limited paragraph-local context from the proven old position.
+    return prefix || suffix ? {start, end, exact:value, prefix, suffix} : mark(doc, start, end);
+  }
+
+  async function digest(text) {
+    const subtle = globalThis.crypto?.subtle ??
+      (typeof require === "function" ? require("node:crypto").webcrypto.subtle : null);
+    check(subtle, "digest");
+    let data;
+    try {data = new Uint8Array(await subtle.digest("SHA-256", encoder.encode(text)));}
+    catch {throw new Problem("digest");}
+    return btoa(String.fromCharCode(...data)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  }
+  const address = async doc => "ni:///sha-256;" + await digest(doc.text);
+  const context = "http://www.w3.org/ns/anno.jsonld";
+  async function annotationPage(doc, highlights) {
+    const marks = validated(doc, highlights);
+    const source = await address(doc);
+    const items = marks.map(({start, end, exact, prefix, suffix}) => ({
+      id: source + "#highlight-" + start + "-" + end,
+      type: "Annotation", motivation: "highlighting",
+      target: {source, selector: [
+        {type:"TextQuoteSelector", exact, prefix, suffix},
+        {type:"TextPositionSelector", start, end}
+      ]}
+    }));
+    const id = source + "#highlights-" + await digest(JSON.stringify(items));
+    const result = {"@context":context, id, type:"AnnotationPage", items};
+    check(bytes(JSON.stringify(result, null, 2) + "\n") <= limits.json, "size");
+    return result;
+  }
+
+  async function importPage(doc, data) {
+    const page = typeof data === "string" ? parseJSON(data) : data;
+    check(object(page) || Array.isArray(page), "shape");
+    let items;
+    if (Array.isArray(page)) items = page;
+    else if (page.type === "AnnotationPage") items = page.items;
+    else if (Array.isArray(page.rows)) items = page.rows;
+    else if (own(page, "target")) items = [page];
+    check(Array.isArray(items), "shape");
+    check(items.length && items.length <= limits.count, "amount");
+    const cost = budget();
+    let source;
+    const marks = items.map((item, i) => numbered(i + 1, () => {
+      check(object(item), "shape");
+      const targets = Array.isArray(item.target) ? item.target : [item.target];
+      check(targets.length === 1 && object(targets[0]), "shape");
+      const target = targets[0];
+      const uri = object(target.source) ? target.source.id : target.source;
+      check(clean(uri) && uri.trim() && uri.length <= 4096, "source");
+      if (source === undefined) source = uri;
+      check(uri === source, "source");
+      const types = Array.isArray(target.selector) ? target.selector : [target.selector];
+      check(types.length && types.length <= 32 && types.every(object), "selector");
+      let quote, position;
+      for (const selector of types) {
+        if (selector.type === "TextQuoteSelector") {
+          check(!quote && !own(selector, "refinedBy"), "selector");
+          quote = selector;
+        } else if (selector.type === "TextPositionSelector") {
+          check(!position && !own(selector, "refinedBy"), "selector");
+          position = selector;
+        }
+      }
+      return toMark(doc, quote, position, cost);
+    }));
+    if (/^ni:/i.test(source)) check(source === await address(doc), "source");
+    return {marks:validated(doc, marks), bound:source.startsWith("ni:")};
+  }
+
+  function location(doc, first, last) {
+    const start = doc.original(first), end = doc.original(last);
+    return {start, end, ...doc.at(start)};
+  }
+  function candidates(doc, anchor, cost) {
+    const result = [];
+    const term = fold(anchor.exact);
+    const prefix = fold(anchor.prefix);
+    const suffix = fold(anchor.suffix);
+    for (const first of occurrences(doc.search, term, cost)) {
+      const last = first + term.length;
+      const range = location(doc, first, last);
+      // An isolated numeral like "15" must not relocate inside "115".
+      // The same rule protects letters and combining marks at word edges.
+      const word = /[\p{L}\p{M}\p{N}\p{Pc}\u200c\u200d]/u;
+      const previous = doc.slice(range.start - 1, range.start);
+      const next = doc.slice(range.end, range.end + 1);
+      const before = prefix ? doc.search.endsWith(prefix, first) :
+        !(word.test(previous) && word.test(doc.slice(range.start, range.start + 1)));
+      const after = suffix ? doc.search.startsWith(suffix, last) :
+        !(word.test(next) && word.test(doc.slice(range.end - 1, range.end)));
+      const legal = range.end - range.start <= limits.quote;
+      result.push({...range, before, after, legal,
+        verbatim: legal && doc.slice(range.start, range.end) === anchor.exact});
+    }
+    return result;
+  }
+
+  // A possible edit is only a review hint. Require two sufficiently long,
+  // unchanged flanks, a single bounded gap, and no paragraph break in it.
+  // A near match is never silently substituted for an exact quotation.
+  function changedGap(doc, anchor, cost) {
+    const left = fold(anchor.prefix), right = fold(anchor.suffix);
+    if ([left, right].some(s => length(s.replace(/[^\p{L}\p{N}]/gu, "")) < 4)) return null;
+    let hint = null;
+    const closings = Array.from(occurrences(doc.search, right, cost));
+    if (!closings.length) return null;
+    for (const found of occurrences(doc.search, left, cost)) {
+      const first = found + left.length;
+      const last = closings[lower(closings, first)];
+      if (last === undefined || first >= last || last - first > anchor.exact.length + 360) continue;
+      const place = location(doc, first, last);
+      if (place.end - place.start > limits.quote + 180) continue;
+      const fragment = doc.slice(place.start, place.end);
+      if (!trimmed(fragment) || /\n[ \t]*\n/.test(fragment) || fold(fragment) === fold(anchor.exact)) continue;
+      if (hint) return null;
+      hint = place;
+    }
+    return hint;
+  }
+
+  const states = ["same", "moved", "wrapped", "ambiguous", "changed", "context", "missing", "collision", "long"];
+  function compare(before, after, marks) {
+    const cost = budget();
+    const identical = before.text === after.text;
+    const rows = validated(before, marks).map((origin, i) => numbered(i + 1, () => {
+      const matches = candidates(after, origin, cost);
+      const fits = matches.filter(m => m.before && m.after);
+      let pick = null, state, hint = null;
+      if (identical) {
+        pick = fits.find(m => m.start === origin.start && m.end === origin.end);
+        check(pick, "context");
+      } else if (fits.length === 1) pick = fits[0];
+      else if (fits.length > 1) state = "ambiguous";
+      else {
+        hint = changedGap(after, origin, cost);
+        state = hint ? "changed" : !matches.length ? "missing" : matches.length === 1 ? "context" : "ambiguous";
+      }
+      if (pick && !identical) {
+        // An identical paragraph can disappear while its twin survives. An
+        // old position resolves the past but cannot identify that survivor.
+        const oldFits = candidates(before, origin, cost).filter(m => m.before && m.after);
+        if (oldFits.length > 1) {state = "context"; pick = null;}
+      }
+      if (pick && !pick.legal) {state = "long"; pick = null;}
+      if (pick) state = !pick.verbatim ? "wrapped" : pick.start === origin.start ? "same" : "moved";
+      return {origin, at:before.at(origin.start), state, matches, hint, pick};
+    }));
+    // Do not merge two old annotations into one new range, even when every
+    // individual search has exactly one context-compatible result.
+    const selected = new Map();
+    for (const row of rows) {
+      if (!row.pick) continue;
+      const key = row.pick.start + "-" + row.pick.end;
+      const previous = selected.get(key);
+      if (previous) {
+        previous.state = row.state = "collision";
+        previous.pick = row.pick = null;
+      } else selected.set(key, row);
+    }
+    return {before, after, rows, identical};
+  }
+
+  function summary(review, verbatim = false) {
+    const counts = Object.fromEntries(states.map(s => [s, 0]));
+    const {rows} = review;
+    let placed = 0, repeated = 0, contextNarrowed = 0;
+    for (const row of rows) {
+      counts[row.state]++;
+      if (row.pick && (!verbatim || row.pick.verbatim)) placed++;
+      if (row.matches.length > 1) {
+        repeated++;
+        if (row.pick && !review.identical) contextNarrowed++;
+      }
+    }
+    return {format:"duet.placement-counts/1", mode:verbatim ? "verbatim" : "fold-whitespace",
+      highlights:rows.length, placed, review:rows.length - placed, repeated, contextNarrowed, counts};
+  }
+
+  function chooseCandidate(row, index) {
+    const candidate = row.matches[index];
+    check(row.state === "ambiguous" && Number.isInteger(index) && candidate &&
+      candidate.before && candidate.after && candidate.legal, "unresolved");
+    return {start:candidate.start, end:candidate.end};
+  }
+
+  // Manual choices are new selections made by a reviewer in the revision.
+  // They never change the machine result, and no two selections may merge.
+  function decisions(review, selected = new Map(), verbatim = false) {
+    const marks = [], pending = [];
+    for (const id of selected.keys())
+      check(Number.isInteger(id) && id >= 0 && id < review.rows.length, "unresolved");
+    const rows = review.rows.map((row, i) => numbered(i + 1, () => {
+      const manual = selected.has(i);
+      const range = manual ? selected.get(i) : row.pick;
+      if (!range || (!manual && verbatim && !range.verbatim)) {
+        check(!manual, "unresolved");
+        pending.push(i);
+        return {manual:false, placement:null};
+      }
+      const placement = mark(review.after, range.start, range.end);
+      if (verbatim) check(placement.exact === row.origin.exact, "strict");
+      marks.push(placement);
+      return {manual, placement};
+    }));
+    if (marks.length) validated(review.after, marks);
+    const counts = summary(review, verbatim);
+    if (selected.size) {
+      counts.reviewedByHand = selected.size;
+      counts.remaining = pending.length;
+    }
+    return {rows, marks, pending, counts};
+  }
+  function approved(review, selected = new Map(), verbatim = false) {
+    const complete = decisions(review, selected, verbatim);
+    check(!complete.pending.length, "unresolved");
+    return complete.marks;
+  }
+
+  return Object.freeze({Problem, limits, states, check, decode, parseJSON, prepare, mark, selection,
+    validateRange, validated, address, annotationPage, importPage, compare, summary, chooseCandidate, decisions, approved});
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Anchor;
+
+const examples = {"original.txt":"Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 15 ms. The lamp was steady.\n\nCalibration. The scale reads 20 micrometres. Read the center line.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nAppendix. The spare lamp was blue. Check the label.\n","revised.txt":"Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nLens C. Thirty frames were kept. Noise was high.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 18 ms. The lamp was steady.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nCalibration. The scale reads\n20 micrometres. Read the center line.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nField note. Inspect the baseline. Repeat tomorrow.\n","resolved.txt":"Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nLens C. Thirty frames were kept. Noise was high.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 15 ms. The lamp was steady.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nCalibration. The scale reads\n20 micrometres. Read the center line.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nAppendix. The spare lamp was blue. Check the label.\n","highlights.jsonld":"{\n  \"@context\": \"http://www.w3.org/ns/anno.jsonld\",\n  \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlights-rBhZJbxZgghfORswCrbZY8TShzTJ5m5SYtDK-ydH1r8\",\n  \"type\": \"AnnotationPage\",\n  \"items\": [\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-34-57\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"The focus stayed sharp.\",\n            \"prefix\": \"tics lab · bench record\\nLens A. \",\n            \"suffix\": \" No refocus was needed.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 34,\n            \"end\": 57\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-145-169\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"Thirty frames were kept.\",\n            \"prefix\": \"Lens B. \",\n            \"suffix\": \" Noise was low.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 145,\n            \"end\": 169\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-197-216\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"Exposure was 15 ms.\",\n            \"prefix\": \"Trial run. \",\n            \"suffix\": \" The lamp was steady.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 197,\n            \"end\": 216\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-252-283\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"The scale reads 20 micrometres.\",\n            \"prefix\": \"Calibration. \",\n            \"suffix\": \" Read the center line.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 252,\n            \"end\": 283\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-319-340\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"Inspect the baseline.\",\n            \"prefix\": \"Field note. \",\n            \"suffix\": \" Repeat tomorrow.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 319,\n            \"end\": 340\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-369-393\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"The spare lamp was blue.\",\n            \"prefix\": \"Appendix. \",\n            \"suffix\": \" Check the label.\\n\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 369,\n            \"end\": 393\n          }\n        ]\n      }\n    }\n  ]\n}\n"};
+// Serialize only this static app before the first example or user input.
+const cleanPage = "<!doctype html>\n" + document.documentElement.outerHTML + "\n";
+const $ = id => document.getElementById(id);
+const terms = {
+  local: ["Works locally", "本机处理"], offline: ["↓ Save app", "↓ 离线版"],
+  title: ["Do the quotes still match?", "改版之后，引文还对吗？"],
+  intro: ["Check your highlights against a new edition. Find changed values, repeated lines and missing text.", "对照两版原文，找出数值变化、重复段落和缺失的引文。"],
+  start: ["Compare your texts", "核对自己的文本"], example: ["Load example", "载入示例"],
+  try: ["EXAMPLE", "示例"], optics: ["Optics lab notes", "光学实验记录"], edition: ["Choose a revision", "选择新版本"],
+  revised: ["New edition", "新版"], resolved: ["Reconciled", "已核对版"], unchanged: ["No edits", "未修改"],
+  reading: ["Reading locally…", "正在本地读取…"],
+  your: ["Your two editions", "两版原文"], reset: ["Clear texts", "清空原文"],
+  format: ["Paste or open UTF-8 text, up to 2 MB per edition. Markdown is read as plain text.", "粘贴或打开 UTF-8 纯文本，每版最多 2 MB。Markdown 按原始文字读取。"],
+  original: ["Original", "原版"], revision: ["Revision", "新版"], open: ["Open text", "打开文本"],
+  hintA: ["Paste the original. Select a quoted passage, then add a highlight.", "粘贴原版，选中一段引文，再点「添加标注」。"],
+  hintB: ["Paste the revised text here.", "在这里粘贴修改后的版本。"],
+  editTip: ["Editing this text clears its highlights. Loading a new annotation file replaces the list.", "修改原版会清空标注。导入新的标注文件会替换列表。"],
+  add: ["＋ Add selection", "＋ 添加标注"], openMarks: ["Load annotations", "导入标注"],
+  exportOriginal: ["Save original highlights", "保存原版标注"],
+  lineEnd: ["Line endings are stored as LF. Check the exact edition, including its final newline.", "换行符统一为 LF。请核对版本，包括文末的换行。"],
+  notes: ["Bringing highlights from another tool", "从其他工具导入"],
+  importHelp: ["Open the original first. Load up to 120 plain-text highlights from one source in a Web Annotation page, an array or a compatible target list. The JSON file may be up to 4 MB.", "先打开原版，再导入同一来源的纯文本标注。支持 Web Annotation 标注页、数组及兼容的目标列表，最多 120 条，文件最多 4 MB。"],
+  originalPrivacy: ["Only quote and position selectors are used. Comments, original IDs and URLs are omitted on export. Keep your original file.", "只使用引文和位置选择器，导出时省略原有评论、标识和网址。请保留原始文件。"],
+  review: ["Compare highlights →", "核对标注 →"], needText: ["Add the original first.", "请先粘贴或打开原版。"],
+  needMarks: ["Add at least one highlight or load a local annotation file.", "请至少选一段文字添加标注，或导入本地标注文件。"],
+  needRevision: ["Add the revision to compare.", "加入新版后即可对比。"],
+  ready: ["Ready to compare locally.", "已就绪，可以在本机核对。"],
+  remove: ["Remove", "移除"], select: ["Show in original", "在原版中定位"],
+  fromKnown: ["Source identifier matches.", "原版标识一致。"],
+  fromExternal: ["External identifier. Text selections checked locally. Confirm the edition.", "外部来源，已在本机核对文字范围，请确认版本。"],
+  report: ["Comparison", "核对结果"], strict: ["Require verbatim text", "要求逐字一致"],
+  edit: ["Edit inputs", "编辑输入"], highlights: ["Highlights", "引文标注"],
+  filter: ["Filter highlights", "筛选标注"], all: ["All", "全部"], todo: ["Review", "待核对"], placed: ["Located", "已定位"],
+  noItems: ["No highlights in this group.", "这一组没有标注。"],
+  nav: ["Focus the list, then press J or K to switch.", "聚焦列表后按 J 或 K 切换标注。"],
+  previous: ["Previous highlight", "上一条标注"], next: ["Next highlight", "下一条标注"], choose: ["Choose a highlight", "选择标注"],
+  same: ["Same position", "位置不变"], moved: ["Moved", "位置变了"], wrapped: ["Spacing changed", "空白变化"],
+  ambiguous: ["Repeated", "重复出现"], changed: ["Text changed", "文字有变"], missing: ["Missing", "未找到"],
+  context: ["Check context", "核对上下文"], collision: ["Overlapping result", "位置冲突"], long: ["Too long", "过长"],
+  byHand: ["Selected by you", "人工重选"], must: ["Needs review", "需复核"], auto: ["Located", "已定位"],
+  sameTitle: ["Still in the same place", "仍在原位置"], movedTitle: ["The passage moved", "引文位置有变化"],
+  wrappedTitle: ["Only whitespace changed", "仅空白字符有变化"],
+  changedTitle: ["Same context, different text", "上下文相同，原文有变"],
+  ambiguousTitle: ["Several passages match", "有多段文字吻合"], missingTitle: ["No matching passage", "未找到匹配的引文"],
+  collisionTitle: ["Two highlights point to one place", "多条标注指向同一处"], contextTitle: ["The location is uncertain", "位置无法确定"],
+  longTitle: ["Too much intervening space", "空白字符过多"], byHandTitle: ["You chose a new passage", "已手动选择新版段落"],
+  sameBody: ["The quote and its context match at the original character position.", "原位置的引文和上下文均吻合。"],
+  identicalBody: ["The texts are identical after line ending normalization. The original position still applies.", "统一换行后，两版文字完全相同。保留原来的位置。"],
+  movedBody: ["The text and surrounding words match at a new position. The character offsets will be updated.", "新版的文字与上下文都吻合。导出时将更新字符位置。"],
+  wrappedBody: ["The words match after folding whitespace. The new highlight keeps the revision’s actual spacing.", "合并连续空白后文字吻合。新版标注会保留实际空白。"],
+  strictBody: ["Verbatim mode treats a change in spacing or line breaks as unresolved.", "逐字模式会把空白或换行差异保留为待核对。"],
+  changedBody: ["The surrounding text now encloses a different passage. Compare the two readings before choosing a replacement.", "相同的前后文中出现了不同的文字。请核对两次读数，再决定是否重选。"],
+  trapBody: ["The old quote still appears elsewhere, with different context. It has not been moved to that passage.", "旧引文在别处仍能找到，但上下文不同。工具已保留原标注，等待核对。"],
+  ambiguousBody: ["Review all the surrounding words. The old offset alone cannot identify the right passage.", "请查看每处的上下文。仅凭原来的字符位置无法确定哪一处正确。"],
+  missingBody: ["Neither a matching quote nor a unique pair of surrounding phrases was found. Review the revised text by hand.", "未找到匹配引文，也无法用前后文定位到唯一片段。请人工检查新版。"],
+  contextBody: ["The words appear in the revision, but their context differs or the original had indistinguishable copies.", "新版有相同的文字，但上下文不同，或原版存在无法区分的重复段落。"],
+  collisionBody: ["The original highlights were distinct. Select different passages to avoid merging them.", "原版中这几条标注的位置不同。请选取不同区间，避免合并。"],
+  longBody: ["The potential match exceeds 4,096 code points. Select a shorter passage.", "候选文字超过 4,096 个码点，请选取较短段落。"],
+  byHandBody: ["This new selection will be saved. The automatic result is preserved in the counts.", "将保存你选定的新段落，统计中仍保留自动核对结果。"],
+  old: ["Original", "原版"], now: ["Revision", "新版"], hint: ["Between the same phrases", "相同前后文之间"],
+  alternative: ["Other occurrences", "其他出现位置"], matches: ["Occurrences in the revision", "新版中的原句"],
+  prior: ["Previous results", "上一组"], more: ["More results", "下一组"],
+  chooseThis: ["Use this occurrence", "选用这处"], sameSides: ["Context matches", "上下文吻合"],
+  differentSides: ["Context differs", "上下文不同"], beforeDiff: ["Different prefix", "前文不同"], afterDiff: ["Different suffix", "后文不同"],
+  noChoice: ["Review needed", "需要复核"],
+  manual: ["Select a passage in the revision", "在新版中重新选取"], undo: ["Undo choice", "撤销选择"],
+  manualTitle: ["Revised text", "新版原文"],
+  manualTip: ["Select the exact passage to highlight in the new text. Check the wording below, then confirm.", "在新版中选中要标注的原文，核对下方所选文字后确认。"],
+  chooseRange: ["Select some text above.", "请在上方选择文字。"],
+  cancel: ["Cancel", "取消"], confirm: ["Use selected text", "使用所选原文"],
+  counts: ["Counts only", "仅导出统计"], savePage: ["Save new highlights", "保存新版标注"],
+  hold: ["Review every unresolved highlight before saving a new set.", "处理全部待核对标注后才能保存新版。"],
+  allow: ["Ready to save the full set", "可以保存整套新版标注"],
+  beforeSave: ["Verify the wording and the intended source before sharing.", "分享前请核对原文和引用意图。"],
+  privacy: ["Annotation files contain selected text, nearby context, positions and an identifier derived from the document. Keep your original files.", "标注文件包含引文、附近的上下文、位置和由文档生成的标识。请保留原始文件。"],
+  countsPrivacy: ["Counts omit the text, positions and document identifier. Save app contains only the program and sample.", "统计省略文字、位置和文档标识。离线版只包含程序和示例。"],
+  help: ["How matching works and how to check from the command line", "定位规则和命令行用法"],
+  evidence: ["What counts as a match", "怎样判断匹配"],
+  explain: ["The app looks for literal text and checks the prefix and suffix. It folds whitespace for matching while preserving the original selection. Case, punctuation and units matter.", "先查找原句，再核对前后文。查找时可合并连续空白，保存时保留选区原样。大小写、标点和单位都必须吻合。"],
+  skip: ["If words change between two matching phrases, the gap is only a hint. Similarity alone cannot change a highlight.", "相同前后文之间的不同内容只作为提示。文字相似不会自动改动标注。"],
+  boundary: ["Use plain text from the same source. PDF coordinates and page structure are outside this check. A text match cannot establish that a claim is true.", "使用来自同一来源的纯文本。这里不处理 PDF 坐标或网页结构。匹配文字不能证明观点正确。"],
+  cli: ["Offline check", "离线检查"], cliIntro: ["With Node.js 22+, run in the repository root, using your local paths.", "在仓库根目录使用 Node.js 22+ 运行，路径替换为本地文件。"],
+  cliExit: ["0 means all located. 1 means at least one needs review. 2 means an input or file error. Add --verbatim to require identical spacing.", "0 表示全部定位，1 表示至少一条需要复核，2 表示输入或文件错误。加 --verbatim 要求空白也完全相同。"],
+  python: ["The Python replay CLI can also export unique direct quotes from one source. See the repository for the complete example.", "Python 重放命令也能从单个来源导出位置唯一的直接引文，仓库内有完整示例。"],
+  footer: ["Local text comparison. Nothing is uploaded or saved in browser storage.", "仅在本机比对文本，不上传内容，不写入浏览器存储。"],
+  github: ["Source and guides ↗", "源码和指南 ↗"],
+  discard: ["Clear this review, including any unsaved selections?", "清空当前核对内容及尚未保存的选择？"],
+  clearManual: ["This change clears your manual choices. Continue?", "这次修改将清空人工重选结果。继续吗？"],
+  failed: ["Could not read this file. Use a local UTF-8 file.", "读取失败，请使用本地 UTF-8 文件。"]
+};
+
+let zh = navigator.language.toLowerCase().startsWith("zh");
+const t = key => terms[key][+zh];
+const local = (en, cn) => zh ? cn : en;
+const txt = (id, value) => { $(id).textContent = value; };
+const node = (tag, value = "", cls = "") => {
+  const el = document.createElement(tag);
+  el.textContent = value;
+  if (cls) el.className = cls;
+  return el;
+};
+const clip = (s, size = 90) => s.length <= size ? s :
+  s.slice(0, /[\uD800-\uDBFF]/.test(s[size - 1]) ? size - 1 : size) + "…";
+const nameAt = n => local("Highlight " + n, "标注 " + n);
+const lineAt = n => local("line " + n, "第 " + n + " 行");
+const countLabel = n => local(n + " highlight" + (n === 1 ? "" : "s"), n + " 条标注");
+const packed = data => JSON.stringify(data, null, 2) + "\n";
+const join = (...parts) => parts.filter(Boolean).join(" · ");
+const errorText = error => error instanceof Anchor.Problem ? error.format(zh) : t(error || "failed");
+const visible = id => $(id).hidden = false;
+
+function download(name, content, mime) {
+  const url = URL.createObjectURL(new Blob([content], {type:mime + ";charset=utf-8"}));
+  const link = node("a");
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function jump(id) {
+  $(id).focus({preventScroll:true});
+  $(id).scrollIntoView({block:"start"});
+}
+
+let source = null, marks = [], imported = "", report = null, outcome = null;
+let manual = new Map(), verbatim = false, example = "";
+let selected = 0, filter = "all", page = 0, visibleIds = [];
+let token = 0, busy = false, failure = null, actionFailure = null;
+const compact = matchMedia("(max-width:850px)");
+const perPage = 3;
+
+function closeManual() {
+  $("manualBox").hidden = true;
+  $("manual").setAttribute("aria-expanded", "false");
+  $("passage").value = "";
+  txt("selection", "");
+  $("confirm").disabled = true;
+  actionFailure = null;
+  $("actionError").hidden = true;
+  txt("actionError", "");
+}
+function clearReport() {
+  closeManual();
+  report = outcome = null;
+  manual = new Map();
+  filter = "all";
+  page = selected = 0;
+  visibleIds = [];
+  for (const id of ["old", "now", "flags", "hits", "rows", "totals", "compactPicker", "title",
+    "reason", "tag", "oldMeta", "newMeta", "decision", "rule", "index", "otherTitle", "otherSize"]) {
+    $(id).replaceChildren();
+  }
+  $("saveCounts").disabled = $("savePage").disabled = true;
+  $("reviewPanel").hidden = true;
+}
+function invalidate() {
+  token++;
+  busy = false;
+  failure = null;
+}
+function removeMarks() {
+  source = null;
+  imported = "";
+  marks = [];
+  $("markList").replaceChildren();
+  txt("markStatus", "");
+  $("saveOriginal").disabled = true;
+}
+function empty() {
+  invalidate();
+  clearReport();
+  removeMarks();
+  example = "";
+  $("original").value = $("revision").value = "";
+  $("strict").checked = verbatim = false;
+  $("help").open = false;
+}
+function canLeave() {
+  if (manual.size || (!example && ($("original").value || $("revision").value))) return confirm(t("discard"));
+  return true;
+}
+function reset() {
+  if (!canLeave()) return;
+  empty();
+  paint();
+  jump("original");
+}
+function showProblem(error) {
+  busy = false;
+  failure = error instanceof Anchor.Problem ? error : "failed";
+  paint();
+  $("error").scrollIntoView({block:"nearest"});
+}
+function run(after, focus = false) {
+  clearReport();
+  try {
+    report = Anchor.compare(source, after, marks);
+    outcome = Anchor.decisions(report, manual, verbatim);
+    const changed = report.rows.findIndex(row => row.state === "changed");
+    selected = changed >= 0 ? changed : outcome.pending[0] ?? 0;
+    failure = null;
+    paint();
+    if (focus) jump("panel");
+  } catch (err) {
+    clearReport();
+    showProblem(err);
+  }
+}
+async function demo(key = "revised") {
+  if (!canLeave()) return;
+  empty();
+  example = key;
+  const n = token;
+  try {
+    const first = examples["original.txt"], second = examples[key + ".txt"];
+    const doc = Anchor.prepare(first);
+    const data = await Anchor.importPage(doc, examples["highlights.jsonld"]);
+    if (n !== token) return;
+    $("original").value = first;
+    $("revision").value = second;
+    source = doc;
+    marks = data.marks;
+    imported = "fromKnown";
+    run(Anchor.prepare(second));
+  } catch (err) {
+    if (token === n) showProblem(err);
+  }
+}
+function edit() {
+  if (manual.size && !confirm(t("clearManual"))) return;
+  invalidate();
+  clearReport();
+  example = "";
+  paint();
+  $("editor").scrollIntoView({block:"start"});
+  $("original").focus({preventScroll:true});
+}
+function renderEditor() {
+  const hasOriginal = !!$("original").value.trim();
+  const hasRevision = !!$("revision").value.trim();
+  $("add").disabled = $("openMarks").disabled = busy || !hasOriginal;
+  $("saveOriginal").disabled = busy || !marks.length;
+  $("review").disabled = busy || !marks.length || !hasRevision;
+  txt("ready", t(!hasOriginal ? "needText" : !marks.length ? "needMarks" : !hasRevision ? "needRevision" : "ready"));
+  txt("markStatus", join(countLabel(marks.length), imported && t(imported)));
+  const list = document.createDocumentFragment();
+  for (const [i, m] of marks.entries()) {
+    const row = node("div", "", "markEntry");
+    const locate = node("button", (i + 1) + ". " + clip(m.exact), "textBtn");
+    locate.title = t("select") + " · " + lineAt(source.at(m.start).line);
+    locate.onclick = () => {
+      $("original").focus();
+      $("original").setSelectionRange(source.unit(m.start), source.unit(m.end));
+    };
+    const drop = node("button", t("remove"), "textBtn");
+    drop.setAttribute("aria-label", t("remove") + " · " + nameAt(i + 1));
+    drop.disabled = busy;
+    drop.onclick = () => {
+      invalidate();
+      marks.splice(i, 1);
+      if (!marks.length) imported = "";
+      paint();
+      const buttons = $("markList").querySelectorAll(".markEntry button:last-child");
+      (buttons[Math.min(i, marks.length - 1)] || $("add")).focus();
+    };
+    row.append(locate, drop);
+    list.append(row);
+  }
+  $("markList").replaceChildren(list);
+}
+
+function inputChanged(before) {
+  invalidate();
+  if (before) removeMarks();
+  paint();
+}
+function getOriginal() {
+  if (!source) {
+    const input = $("original");
+    const doc = Anchor.prepare(input.value);
+    if (doc.text !== input.value) {
+      const a = input.selectionStart, b = input.selectionEnd;
+      const shown = input.value;
+      input.value = doc.text;
+      const delta = shown.length - doc.text.length;
+      input.setSelectionRange(Math.max(0, a - delta), Math.max(0, b - delta));
+    }
+    source = doc;
+  }
+  return source;
+}
+function add() {
+  invalidate();
+  try {
+    const doc = getOriginal(), input = $("original");
+    const choice = Anchor.selection(doc, input.selectionStart, input.selectionEnd);
+    marks = Anchor.validated(doc, [...marks, choice]);
+    paint();
+    $("markList").scrollTop = $("markList").scrollHeight;
+  } catch (err) { showProblem(err); }
+}
+function compareInputs() {
+  invalidate();
+  try {
+    const next = Anchor.prepare($("revision").value);
+    $("revision").value = next.text;
+    run(next, true);
+  } catch (err) { showProblem(err); }
+}
+
+async function read(file, kind) {
+  if (!file) return;
+  invalidate();
+  const id = token;
+  busy = true;
+  if (kind === "marks" || kind === "original") removeMarks();
+  if (kind !== "marks") $(kind).value = "";
+  paint();
+  try {
+    const type = kind === "marks" ? "json" : "text";
+    Anchor.check(file.size <= Anchor.limits[type], "size");
+    const content = Anchor.decode(await file.arrayBuffer(), type);
+    if (token !== id) return;
+    if (kind === "marks") {
+      const data = await Anchor.importPage(getOriginal(), content);
+      if (token !== id) return;
+      marks = data.marks;
+      imported = data.bound ? "fromKnown" : "fromExternal";
+    } else {
+      const doc = Anchor.prepare(content);
+      $(kind).value = doc.text;
+      if (kind === "original") source = doc;
+    }
+    busy = false;
+    paint();
+  } catch (err) {
+    if (token === id) showProblem(err);
+  }
+}
+for (const kind of ["original", "revision", "marks"]) {
+  const input = $(kind + "File");
+  $("open" + kind[0].toUpperCase() + kind.slice(1)).onclick = () => input.click();
+  input.onchange = () => {
+    const file = input.files[0];
+    input.value = "";
+    read(file, kind);
+  };
+}
+$("original").oninput = () => inputChanged(true);
+$("revision").oninput = () => inputChanged(false);
+$("add").onclick = add;
+$("review").onclick = compareInputs;
+$("edit").onclick = edit;
+$("reset").onclick = $("new").onclick = reset;
+$("example").onclick = () => demo();
+for (const el of document.querySelectorAll("[data-example]")) el.onclick = () => demo(el.dataset.example);
+
+function tone(i) {
+  if (outcome.rows[i].placement) return "ok";
+  return ["ambiguous", "wrapped", "context"].includes(report.rows[i].state) ? "review" : "issue";
+}
+const stateName = i => t(outcome.rows[i].manual ? "byHand" : report.rows[i].state);
+const shown = i => filter === "all" || (filter === "placed") === !!outcome.rows[i].placement;
+
+function renderList() {
+  const n = report.rows.length, left = outcome.pending.length;
+  const items = [
+    [n, local("highlights", "条标注"), ""], [n-left, local("located", "条已定位"), "ok"],
+    [left, local("to review", "条待核对"), left ? "attention" : ""]
+  ];
+  $("totals").replaceChildren();
+  for (const [number, label, cl] of items) {
+    const part = node("span", "", cl);
+    part.append(node("b", String(number)), " " + label);
+    $("totals").append(part);
+  }
+  txt("listSize", n);
+  $("strict").checked = verbatim;
+  for (const el of document.querySelectorAll("[data-filter]")) {
+    const key = el.dataset.filter;
+    el.textContent = t(key) + " " + ({all:n, todo:left, placed:n-left})[key];
+    el.setAttribute("aria-pressed", String(filter === key));
+    el.disabled = (key === "todo" && !left) || (key === "placed" && n === left);
+  }
+  visibleIds = report.rows.map((_, i) => i).filter(shown);
+  if (!visibleIds.includes(selected)) selected = visibleIds[0] ?? 0;
+  $("noItems").hidden = !!visibleIds.length;
+  const fragment = document.createDocumentFragment();
+  $("compactPicker").replaceChildren();
+  for (const i of visibleIds) {
+    const item = node("button", "", "row");
+    item.dataset.index = String(i);
+    item.dataset.tone = tone(i);
+    item.setAttribute("aria-current", String(i === selected));
+    const number = node("span", String(i + 1).padStart(2, "0"), "number");
+    const quote = node("span", clip(report.rows[i].origin.exact, 240), "clip");
+    quote.dir = "auto";
+    const badge = node("span", stateName(i), "rowState");
+    if (verbatim && report.rows[i].state === "wrapped" && !outcome.rows[i].manual) badge.textContent += " · " + t("must");
+    item.append(number, quote, badge);
+    item.onclick = () => selectItem(i, compact.matches ? "panel" : "list");
+    fragment.append(item);
+    const label = (i + 1) + " / " + n + " · " + stateName(i);
+    $("compactPicker").append(new Option(label, String(i)));
+  }
+  $("rows").replaceChildren(fragment);
+  $("compactPicker").value = String(selected);
+  const item = $("rows").querySelector('[aria-current="true"]');
+  if (item) {
+    const rect = item.getBoundingClientRect(), list = $("rows").getBoundingClientRect();
+    if (rect.bottom > list.bottom) $("rows").scrollTop += rect.bottom - list.bottom + 4;
+    else if (rect.top < list.top) $("rows").scrollTop += rect.top - list.top - 4;
+  }
+  const idx = visibleIds.indexOf(selected);
+  $("previous").disabled = idx <= 0;
+  $("next").disabled = idx < 0 || idx >= visibleIds.length - 1;
+  txt("index", nameAt(selected + 1) + " / " + n);
+}
+
+function selectItem(id, focus = "") {
+  if (!report || !visibleIds.includes(id)) return;
+  invalidate();
+  closeManual();
+  selected = id;
+  page = 0;
+  paint();
+  if (focus === "panel") jump("panel");
+  if (focus === "list") $("rows").querySelector('[aria-current="true"]').focus({preventScroll:true});
+}
+function move(step) {
+  const i = visibleIds.indexOf(selected);
+  if (i >= 0) selectItem(visibleIds[i + step]);
+}
+for (const el of document.querySelectorAll("[data-filter]")) el.onclick = () => {
+  if (el.disabled) return;
+  invalidate();
+  closeManual();
+  page = 0;
+  filter = el.dataset.filter;
+  paint();
+  if (compact.matches) jump("panel");
+};
+$("compactPicker").onchange = () => selectItem(Number($("compactPicker").value));
+$("previous").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+document.addEventListener("keydown", event => {
+  if (!report || !$("reader").contains(event.target) || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
+      /^(TEXTAREA|SELECT|INPUT)$/.test(event.target.tagName)) return;
+  if (event.key === "j" || event.key === "k") {
+    event.preventDefault();
+    move(event.key === "j" ? 1 : -1);
+    $("rows").querySelector('[aria-current="true"]')?.focus({preventScroll:true});
+    if (compact.matches) jump("panel");
+  }
+});
+
+// Underline the differing middle of two readings. Extend to whole decimal
+// digits so a change from 15 to 18 is visible as two complete numbers.
+function changedText(el, value, other) {
+  if (!other || other === value || !globalThis.Intl?.Segmenter) {
+    el.textContent = value;
+    return;
+  }
+  const segment = new Intl.Segmenter(undefined, {granularity:"grapheme"});
+  const split = s => Array.from(segment.segment(s), part => part.segment);
+  const a = split(value), b = split(other);
+  let first = 0, end = a.length, last = b.length;
+  while (first < end && a[first] === b[first]) first++;
+  while (end > first && last > first && a[end - 1] === b[last - 1]) {end--; last--;}
+  const digit = v => v && /\p{Nd}/u.test(v);
+  while (first > 0 && digit(a[first - 1]) && (digit(a[first]) || digit(b[first]))) first--;
+  while (end < a.length && digit(a[end]) && digit(a[end - 1])) end++;
+  if (end <= first) {el.textContent = value; return;}
+  el.append(a.slice(0, first).join(""), node("strong", a.slice(first, end).join("")), a.slice(end).join(""));
+}
+function passage(el, doc, range, other = "", short = false) {
+  const {start, end} = range;
+  const full = doc.slice(start, end);
+  const edge = /\n[ \t]*\n/;
+  const prefix = doc.slice(start - 64, start).split(edge).pop();
+  const suffix = doc.slice(end, end + 64).split(edge)[0];
+  const mark = node("mark");
+  if (short && full.length > 260) mark.textContent = clip(full, 260);
+  else changedText(mark, full, other);
+  el.replaceChildren(prefix, mark, suffix);
+}
+function description(row, index) {
+  if (outcome.rows[index].manual) return t("byHandBody") + " " + join(local("Initially", "自动结果"), t(row.state));
+  if (report.identical) return t("identicalBody");
+  if (row.state === "wrapped" && verbatim) return t("strictBody");
+  if (row.state === "changed" && row.matches.length) return t("trapBody");
+  if (row.pick && row.matches.length > 1) {
+    return local("The quote appears " + row.matches.length + " times. Only the passage on line " +
+      row.pick.line + " matches both sides of the original highlight.",
+      "引文出现 " + row.matches.length + " 次。只有第 " + row.pick.line + " 行的前后文都与原标注吻合。");
+  }
+  return t(row.state + "Body");
+}
+function drawCandidates(row, main) {
+  const items = row.matches.map((m, i) => ({m, i}))
+    .filter(({m}) => !main || m.start !== main.start || m.end !== main.end);
+  $("other").hidden = !items.length;
+  $("hits").replaceChildren();
+  if (!items.length) return;
+  txt("otherTitle", t(main ? "alternative" : "matches"));
+  const start = page * perPage;
+  const end = Math.min(items.length, start + perPage);
+  txt("otherSize", items.length > perPage ? (start + 1) + "–" + end + " / " + items.length : String(items.length));
+  $("pager").hidden = items.length <= perPage;
+  $("hitPrev").disabled = !page;
+  $("hitNext").disabled = end >= items.length;
+  for (const {m, i} of items.slice(start, end)) {
+    const el = node("div", "", "candidate");
+    const state = m.before && m.after ? "sameSides" : !m.before && !m.after ? "differentSides" :
+      !m.before ? "beforeDiff" : "afterDiff";
+    const col = local("column " + m.column, "第 " + m.column + " 列");
+    const content = node("blockquote");
+    passage(content, report.after, m, "", true);
+    el.append(node("h4", join(lineAt(m.line), col, t(state))), content);
+    if (row.state === "ambiguous" && m.before && m.after && m.legal && (!verbatim || m.verbatim)) {
+      const use = node("button", t("chooseThis"));
+      use.setAttribute("aria-label", join(t("chooseThis"), lineAt(m.line), col));
+      use.onclick = () => choose(Anchor.chooseCandidate(row, i));
+      el.append(use);
+    }
+    $("hits").append(el);
+  }
+}
+function renderDetail() {
+  const row = report.rows[selected];
+  const {placement, manual:chosen} = outcome.rows[selected];
+  const shown = placement || row.hint || row.pick;
+  const label = chosen ? "byHand" : row.state;
+  $("panel").dataset.tone = tone(selected);
+  txt("title", t(label + "Title"));
+  txt("tag", t(placement ? chosen ? "byHand" : "auto" : "must"));
+  txt("reason", description(row, selected));
+  txt("oldMeta", join(t("old"), lineAt(row.at.line)));
+  const contrast = !!(shown && (row.hint || chosen));
+  passage($("old"), report.before, row.origin, contrast ? report.after.slice(shown.start, shown.end) : "");
+  $("newBlock").hidden = !shown;
+  $("newBlock").classList.toggle("hint", !!row.hint && !chosen);
+  $("now").replaceChildren();
+  txt("newMeta", "");
+  if (shown) {
+    const line = report.after.at(shown.start).line;
+    txt("newMeta", join(t("now"), lineAt(line), row.hint && !chosen && t("hint")));
+    passage($("now"), report.after, shown, contrast ? row.origin.exact : "");
+  }
+  const warning = row.state === "changed" && row.matches.length ? t("changedBody") :
+    row.state === "wrapped" && row.matches.length > 1 ? t("wrappedBody") : "";
+  txt("flags", chosen ? "" : warning);
+  drawCandidates(row, shown);
+  $("undo").hidden = !chosen;
+  $("actionError").hidden = !actionFailure;
+  txt("actionError", actionFailure ? errorText(actionFailure) : "");
+  if (!$("manualBox").hidden) readSelection();
+}
+
+$("hitPrev").onclick = () => {
+  if (page) {page--; renderDetail();}
+};
+$("hitNext").onclick = () => {
+  if (!$("hitNext").disabled) {page++; renderDetail();}
+};
+
+function readSelection() {
+  if (!report || $("manualBox").hidden) return null;
+  const input = $("passage");
+  $("confirm").disabled = true;
+  $("selection").dataset.error = "false";
+  if (input.selectionStart === input.selectionEnd) {
+    txt("selection", t("chooseRange"));
+    return null;
+  }
+  try {
+    const pick = Anchor.selection(report.after, input.selectionStart, input.selectionEnd);
+    const choices = new Map(manual);
+    choices.set(selected, pick);
+    Anchor.decisions(report, choices, verbatim);
+    txt("selection", join(lineAt(report.after.at(pick.start).line), pick.exact));
+    $("confirm").disabled = false;
+    return pick;
+  } catch (err) {
+    $("selection").dataset.error = "true";
+    txt("selection", errorText(err));
+    return null;
+  }
+}
+function choose(range) {
+  try {
+    const next = new Map(manual);
+    if (range) next.set(selected, range);
+    else next.delete(selected);
+    const result = Anchor.decisions(report, next, verbatim);
+    invalidate();
+    manual = next;
+    outcome = result;
+    filter = "all";
+    page = 0;
+    closeManual();
+    paint();
+    jump("panel");
+  } catch (err) {
+    actionFailure = err;
+    renderDetail();
+  }
+}
+$("manual").onclick = () => {
+  if (!$("manualBox").hidden) {
+    closeManual();
+    return;
+  }
+  visible("manualBox");
+  $("manual").setAttribute("aria-expanded", "true");
+  $("passage").value = report.after.text;
+  $("passage").setSelectionRange(0, 0);
+  readSelection();
+  jump("passage");
+  $("manualBox").scrollIntoView({block:"nearest"});
+};
+for (const event of ["keyup", "mouseup", "select", "touchend", "selectionchange"]) {
+  $("passage").addEventListener(event, readSelection);
+}
+$("confirm").onclick = () => {
+  const selection = readSelection();
+  if (selection) choose(selection);
+};
+$("cancel").onclick = () => {
+  closeManual();
+  $("manual").focus();
+};
+$("undo").onclick = () => choose(null);
+$("strict").onchange = () => {
+  if (manual.size && !confirm(t("clearManual"))) {
+    $("strict").checked = verbatim;
+    return;
+  }
+  invalidate();
+  closeManual();
+  manual.clear();
+  verbatim = $("strict").checked;
+  outcome = Anchor.decisions(report, manual, verbatim);
+  filter = "all";
+  page = 0;
+  paint();
+};
+
+function renderExport() {
+  const left = outcome.pending.length;
+  const count = manual.size;
+  txt("decision", left ? local(left + (left === 1 ? " highlight needs" : " highlights need") + " review",
+    "还有 " + left + " 条标注需要核对") : t("allow"));
+  const byHand = count ? local(count + " selected by hand.", count + " 条由你重选。") + " " : "";
+  txt("rule", byHand + t(left ? "hold" : "beforeSave"));
+  $("savePage").disabled = !!left;
+  $("saveCounts").disabled = false;
+}
+async function exportSet(revised) {
+  const id = token;
+  try {
+    const doc = revised ? report.after : source;
+    const anchors = revised ? Anchor.approved(report, manual, verbatim) : marks;
+    const data = await Anchor.annotationPage(doc, anchors);
+    if (id === token) download(revised ? "highlights.moved.jsonld" : "highlights.jsonld",
+      packed(data), "application/ld+json");
+  } catch (err) {
+    if (id === token) showProblem(err);
+  }
+}
+$("saveOriginal").onclick = () => exportSet(false);
+$("savePage").onclick = () => exportSet(true);
+$("saveCounts").onclick = () => {
+  if (outcome) download("counts.json", packed(outcome.counts), "application/json");
+};
+$("offline").onclick = () => download("duet-evidence.html", cleanPage, "text/html");
+
+function arrange() {
+  const initial = $(compact.matches ? "panel" : "listPanel");
+  if ($("reader").firstElementChild !== initial) $("reader").prepend(initial);
+}
+function paint() {
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  document.title = "Duet Evidence · " + local("Quote review", "引文核对");
+  for (const el of document.querySelectorAll("[data-l]")) el.textContent = t(el.dataset.l);
+  for (const el of document.querySelectorAll("[data-aria]")) {
+    el.setAttribute("aria-label", t(el.dataset.aria));
+    if (el.tagName === "BUTTON") el.title = t(el.dataset.aria);
+  }
+  for (const el of document.querySelectorAll("[data-hint]")) el.placeholder = t(el.dataset.hint);
+  for (const btn of document.querySelectorAll("[data-example]"))
+    btn.setAttribute("aria-pressed", String(example === btn.dataset.example));
+  txt("lang", zh ? "English" : "中文");
+  $("lang").lang = zh ? "en" : "zh-CN";
+  $("sample").hidden = !example;
+  $("error").hidden = !failure;
+  txt("error", failure ? errorText(failure) : "");
+  $("editor").hidden = !!report;
+  $("reviewPanel").hidden = !report;
+  $("loading").hidden = !busy;
+  if (!report) return renderEditor();
+  renderList();
+  renderDetail();
+  renderExport();
+}
+$("lang").onclick = () => {
+  zh = !zh;
+  paint();
+};
+compact.addEventListener("change", arrange);
+arrange();
+paint();
+demo();
+
+})();
+</script>
+</body>
+</html>

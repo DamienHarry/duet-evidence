@@ -1,0 +1,133 @@
+{
+  "@context": "http://www.w3.org/ns/anno.jsonld",
+  "id": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlights-rBhZJbxZgghfORswCrbZY8TShzTJ5m5SYtDK-ydH1r8",
+  "type": "AnnotationPage",
+  "items": [
+    {
+      "id": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-34-57",
+      "type": "Annotation",
+      "motivation": "highlighting",
+      "target": {
+        "source": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "The focus stayed sharp.",
+            "prefix": "tics lab · bench record\nLens A. ",
+            "suffix": " No refocus was needed."
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 34,
+            "end": 57
+          }
+        ]
+      }
+    },
+    {
+      "id": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-145-169",
+      "type": "Annotation",
+      "motivation": "highlighting",
+      "target": {
+        "source": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "Thirty frames were kept.",
+            "prefix": "Lens B. ",
+            "suffix": " Noise was low."
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 145,
+            "end": 169
+          }
+        ]
+      }
+    },
+    {
+      "id": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-197-216",
+      "type": "Annotation",
+      "motivation": "highlighting",
+      "target": {
+        "source": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "Exposure was 15 ms.",
+            "prefix": "Trial run. ",
+            "suffix": " The lamp was steady."
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 197,
+            "end": 216
+          }
+        ]
+      }
+    },
+    {
+      "id": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-252-283",
+      "type": "Annotation",
+      "motivation": "highlighting",
+      "target": {
+        "source": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "The scale reads 20 micrometres.",
+            "prefix": "Calibration. ",
+            "suffix": " Read the center line."
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 252,
+            "end": 283
+          }
+        ]
+      }
+    },
+    {
+      "id": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-319-340",
+      "type": "Annotation",
+      "motivation": "highlighting",
+      "target": {
+        "source": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "Inspect the baseline.",
+            "prefix": "Field note. ",
+            "suffix": " Repeat tomorrow."
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 319,
+            "end": 340
+          }
+        ]
+      }
+    },
+    {
+      "id": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-369-393",
+      "type": "Annotation",
+      "motivation": "highlighting",
+      "target": {
+        "source": "ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "The spare lamp was blue.",
+            "prefix": "Appendix. ",
+            "suffix": " Check the label.\n"
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 369,
+            "end": 393
+          }
+        ]
+      }
+    }
+  ]
+}

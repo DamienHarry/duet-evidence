@@ -1,8 +1,28 @@
 # Duet Evidence
 
-Compare two research answers against one fingerprinted evidence packet. 逐条核对 DeepSeek 与 Kimi 的引用编号和直接引文，可在本地重放。
+[Open the quote review](https://damienharry.github.io/DamienHarry/demos/duet-evidence/) · [中文说明](README.zh-CN.md) · [Offline CLI](docs/Anchors.md) · [MIT](LICENSE)
 
-## Try it
+**The trial changed from 15 ms to 18 ms. The control still says 15 ms.** Searching for the old words finds a real sentence in the wrong experiment. Duet shows the original, what now appears between the same phrases, and other places the quote occurs.
+
+[![Original and revised trial readings, with the unchanged control shown separately](docs/anchor-en.png)](https://damienharry.github.io/DamienHarry/demos/duet-evidence/)
+
+## Move highlights between editions
+
+Open the [single-file app](index.html) in a modern browser or use **Save app**. No sign-in, upload, provider key or build is required for text review.
+
+1. Try **New edition**. Three of six highlights can be placed. Inspect the different reading, a duplicated note and a missing appendix.
+2. Pick **Reconciled**. All six are located. Enable **Require verbatim text** and the line break in the calibration note puts one back into review.
+3. Choose **Compare your texts**. Open the original text, select passages or import a Web Annotation page. Add your revision. Review competing matches, make any new selections by hand and save the complete set.
+
+Use the [Node.js 22+ CLI](docs/Anchors.md) for the same comparison in CI. The example below exits 1 because three items need review. Replace `revised.txt` with `resolved.txt` to see a passing check.
+
+```sh
+node anchors.cjs examples/original.txt examples/revised.txt examples/highlights.jsonld --check
+```
+
+**Counts only** omits excerpts, positions and document identifiers. An annotation page contains text, neighboring words and locations. Export creates fresh highlights and omits original comments and identities. Keep your source files. A match verifies a passage of text. Read the original before relying on a conclusion.
+
+## Compare two saved answers
 
 Python 3.9+ and the standard library. Run from this project directory.
 
@@ -51,6 +71,7 @@ be checked. A mismatched inventory exits 2. The digest identifies the
 packet only. It does not establish who wrote the answers or prove that
 the metadata is authentic.
 
+- Add `--require-unique` to `--check` to flag direct quotations found more than once in the cited excerpt. `second_match` shows the next location, including overlapping occurrences. Unquoted claims are outside this option.
 - Add `--require-citations` to `--check` to require at least one cited
   excerpt per answer.
 - `--counts-only` omits all input text, source IDs and digests. It keeps
@@ -62,11 +83,30 @@ the metadata is authentic.
 [Source Shelf](https://github.com/DamienHarry/source-shelf-browser) can
 build a packet from selected notes without submitting a provider request.
 
+## From a saved answer to the next edition
+
+```sh
+python duet.py examples/bench-packet.json --replay examples/bench-replay.json --export-highlights S1 bench
+node anchors.cjs bench/original.txt examples/resolved.txt bench/highlights.jsonld --check
+```
+
+Six quotations share five ranges. Python writes a **new** directory containing the complete S1 excerpt and five highlights. The other source, question and answers stay out. If a selected quotation is absent or occurs more than once, the export stops before writing. See [the full example](docs/Anchors.md#python-handoff) for privacy, limits and how to review a repeated citation.
+
 ## Working with your own data
 
 A packet contains a question and an object mapping source IDs to excerpts you may use. A replay contains one answer string under each provider name, deepseek and kimi. SHA-256 identifies the exact question and excerpts independent of JSON key order. A valid source ID or matching quote alone cannot establish that a conclusion follows. IDs must appear as individual bracketed tokens. Other citation styles, indirect quotes, semantic entailment and paper retrieval are outside this tool. The two models run independently; this project distributes no weights.
 
 For live runs set DEEPSEEK_API_KEY and MOONSHOT_API_KEY in your environment, then run `python duet.py example-packet.json --live --deepseek-model MODEL_ID --kimi-model MODEL_ID` with model IDs enabled on your own accounts. Both providers receive the same packet in two potentially billable requests. The other request may complete even if one fails. Use replay for an offline demonstration. [DeepSeek API](https://api-docs.deepseek.com/api/create-chat-completion/) · [Kimi API](https://platform.kimi.ai/docs/api/chat).
+
+## Local verification
+
+```sh
+python -B -m unittest test_duet.py test_highlights.py
+node build.cjs --check
+node --test anchor.test.cjs build.test.cjs
+```
+
+Edit [src](src) and regenerate the single-file app with `node build.cjs`. Optional [browser checks](browser_test.py) use Playwright and local fixtures. Set `TEST_ENGINE` to `chromium`, `firefox` or `webkit` and run `python browser_test.py`.
 
 ## Contributing
 

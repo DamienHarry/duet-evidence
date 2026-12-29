@@ -9,15 +9,23 @@ permissions:
 
 jobs:
   test:
-    name: Check citation locations and replay checks
+    name: Check quote locations, saved highlights and replay checks
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          package-manager-cache: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
-      - run: python -B -m unittest test_duet.py
+      - run: node --test anchor.test.cjs build.test.cjs
+      - run: python -B -m unittest test_duet.py test_highlights.py
+      - run: node build.cjs --check
+      - run: node anchors.cjs examples/original.txt examples/resolved.txt examples/highlights.jsonld --check
       - run: python -B duet.py example-packet.json --replay example-replay.json --counts-only
+      - run: python -B duet.py examples/bench-packet.json --replay examples/bench-replay.json --check --counts-only --require-unique

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Review quotes and highlights across two plain-text editions. Check context, repeated lines and changed values. Local Web Annotation JSON-LD import and export.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@JS_HASH@@'; style-src 'sha256-@@CSS_HASH@@'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Duet Evidence · Quote review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23164d47'/%3E%3Cpath fill='%23fffdf7' d='M8 11h10v11l-7 8-3-2 5-7H8zm14 0h10v11l-7 8-3-2 5-7h-5z'/%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="frame flex nav">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="currentColor"/><path fill="#fffdf7" d="M8 11h10v11l-7 8-3-2 5-7H8zm14 0h10v11l-7 8-3-2 5-7h-5z"/></svg>
+      Duet Evidence
+    </div>
+    <div class="flex navtools">
+      <span class="private" data-l="local"></span>
+      <button id="lang" class="textBtn">中文</button>
+      <button id="offline" data-l="offline"></button>
+    </div>
+  </div>
+</header>
+
+<main class="frame">
+  <div class="hero flex">
+    <div>
+      <h1 data-l="title"></h1>
+      <p data-l="intro"></p>
+    </div>
+    <div class="flex">
+      <button id="example" class="textBtn" data-l="example"></button>
+      <button id="new" class="main" data-l="start"></button>
+    </div>
+  </div>
+
+  <div class="sample flex" id="sample">
+    <div class="flex"><span class="tag" data-l="try"></span><strong data-l="optics"></strong></div>
+    <div class="tabs" role="group" data-aria="edition">
+      <button id="demoRevised" data-example="revised" data-l="revised"></button>
+      <button id="demoResolved" data-example="resolved" data-l="resolved"></button>
+      <button id="demoSame" data-example="original" data-l="unchanged"></button>
+    </div>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <p id="loading" role="status" data-l="reading" hidden></p>
+
+  <section id="editor" hidden>
+    <div class="flex inputHead">
+      <h2 data-l="your"></h2>
+      <button class="textBtn" id="reset" data-l="reset"></button>
+    </div>
+    <p class="info" data-l="format"></p>
+    <div class="columns">
+      <section class="sheet">
+        <div class="flex">
+          <label for="original" class="heading"><span class="step">1</span><span data-l="original"></span></label>
+          <button id="openOriginal" data-l="open"></button>
+          <input type="file" id="originalFile" accept=".txt,.md,text/plain" hidden>
+        </div>
+        <textarea id="original" data-hint="hintA" aria-describedby="editTip" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9"></textarea>
+        <p id="editTip" class="info" data-l="editTip"></p>
+        <div class="flex inputActions">
+          <button id="add" class="soft" data-l="add"></button>
+          <button id="openMarks" data-l="openMarks"></button>
+          <input type="file" id="marksFile" accept=".json,.jsonld,application/json,application/ld+json" hidden>
+        </div>
+        <p id="markStatus" role="status"></p>
+        <div id="markList"></div>
+        <button id="saveOriginal" class="textBtn" data-l="exportOriginal" disabled></button>
+      </section>
+      <section class="sheet">
+        <div class="flex">
+          <label for="revision" class="heading"><span class="step">2</span><span data-l="revision"></span></label>
+          <button id="openRevision" data-l="open"></button>
+          <input type="file" id="revisionFile" accept=".txt,.md,text/plain" hidden>
+        </div>
+        <textarea id="revision" data-hint="hintB" autocomplete="off" spellcheck="false" autocapitalize="off" rows="9"></textarea>
+        <p class="info" data-l="lineEnd"></p>
+        <div class="guideBox">
+          <h3 data-l="notes"></h3>
+          <p data-l="importHelp"></p>
+          <p data-l="originalPrivacy"></p>
+        </div>
+        <button id="review" class="main" data-l="review" disabled></button>
+        <p class="info" id="ready" role="status"></p>
+      </section>
+    </div>
+  </section>
+
+  <section id="reviewPanel" data-aria="report" hidden>
+    <div class="reviewTop flex">
+      <div id="totals" role="status"></div>
+      <div class="flex settings">
+        <label class="toggle"><input id="strict" type="checkbox"><span data-l="strict"></span></label>
+        <button class="textBtn" id="edit" data-l="edit"></button>
+      </div>
+    </div>
+    <div class="reader" id="reader">
+      <section id="listPanel" class="sheet">
+        <div class="flex listHead">
+          <h2 id="listTitle" data-l="highlights"></h2>
+          <span id="listSize"></span>
+        </div>
+        <div id="filters" role="group" data-aria="filter" class="tabs">
+          <button id="all" data-filter="all"></button>
+          <button id="todo" data-filter="todo"></button>
+          <button id="placed" data-filter="placed"></button>
+        </div>
+        <p id="noItems" class="info" data-l="noItems" hidden></p>
+        <div id="rows" aria-labelledby="listTitle" role="group"></div>
+        <p class="info navHelp" data-l="nav"></p>
+      </section>
+      <article id="panel" class="sheet" tabindex="-1" aria-labelledby="title">
+        <div class="flex panelNav">
+          <span id="index"></span>
+          <select id="compactPicker" data-aria="choose"></select>
+          <div class="flex arrows">
+            <button id="previous" data-aria="previous">←</button>
+            <button id="next" data-aria="next">→</button>
+          </div>
+        </div>
+        <div id="detail">
+          <div class="flex statusLine">
+            <h2 id="title" aria-live="polite"></h2>
+            <span class="badge" id="tag"></span>
+          </div>
+          <p id="reason"></p>
+          <div class="excerpt" id="oldBlock">
+            <h3 id="oldMeta"></h3>
+            <blockquote id="old"></blockquote>
+          </div>
+          <div class="excerpt" id="newBlock">
+            <h3 id="newMeta"></h3>
+            <blockquote id="now"></blockquote>
+          </div>
+          <p id="flags"></p>
+          <div id="other" hidden>
+            <div class="flex subhead">
+              <h3 id="otherTitle"></h3>
+              <span id="otherSize"></span>
+            </div>
+            <div id="hits"></div>
+            <div class="flex pager" id="pager" hidden>
+              <button id="hitPrev" data-l="prior"></button>
+              <button id="hitNext" data-l="more"></button>
+            </div>
+          </div>
+          <div class="flex manualBar">
+            <button id="manual" class="soft" aria-controls="manualBox" aria-expanded="false" data-l="manual"></button>
+            <button id="undo" class="textBtn" data-l="undo" hidden></button>
+          </div>
+          <section id="manualBox" hidden>
+            <label for="passage" class="heading" data-l="manualTitle"></label>
+            <p class="info" id="manualTip" data-l="manualTip"></p>
+            <textarea aria-describedby="manualTip" id="passage" rows="8" readonly spellcheck="false"></textarea>
+            <p id="selection" role="status"></p>
+            <div class="flex">
+              <button id="cancel" data-l="cancel"></button>
+              <button id="confirm" class="main" data-l="confirm" disabled></button>
+            </div>
+          </section>
+          <p id="actionError" role="alert" hidden></p>
+        </div>
+      </article>
+    </div>
+    <div class="flex export">
+      <div class="exportText"><strong id="decision"></strong><p id="rule"></p></div>
+      <div class="flex exportButtons">
+        <button id="saveCounts" data-l="counts"></button>
+        <button id="savePage" class="main" data-l="savePage" disabled></button>
+      </div>
+    </div>
+    <p class="privacy" data-l="privacy"></p>
+    <p class="privacy" data-l="countsPrivacy"></p>
+  </section>
+
+  <details id="help">
+    <summary data-l="help"></summary>
+    <div class="columns notes">
+      <div>
+        <h3 data-l="evidence"></h3>
+        <p data-l="explain"></p>
+        <p data-l="skip"></p>
+        <p data-l="boundary"></p>
+      </div>
+      <div>
+        <h3 data-l="cli"></h3>
+        <p data-l="cliIntro"></p>
+        <pre tabindex="0" role="region" data-aria="cli">node anchors.cjs original.txt revised.txt highlights.jsonld --check</pre>
+        <p data-l="cliExit"></p>
+        <p data-l="python"></p>
+      </div>
+    </div>
+  </details>
+  <footer class="flex">
+    <p data-l="footer"></p>
+    <a href="https://github.com/DamienHarry/duet-evidence" target="_blank" rel="noopener noreferrer" data-l="github"></a>
+  </footer>
+</main>
+<script>@@JS@@</script>
+</body>
+</html>

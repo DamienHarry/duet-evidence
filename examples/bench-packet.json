@@ -1,0 +1,7 @@
+{
+  "question": "What do the optics notes actually record?",
+  "sources": {
+    "S1": "Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 15 ms. The lamp was steady.\n\nCalibration. The scale reads 20 micrometres. Read the center line.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nAppendix. The spare lamp was blue. Check the label.\n",
+    "S2": "A separate instrument was offline."
+  }
+}
