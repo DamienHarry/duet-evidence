@@ -1,0 +1,5 @@
+Workshop test · notebook excerpts
+
+The upgrade alone cut electricity use by 18%. This was the initial estimate.
+
+The upgrade had no measurable effect. Replacing the motor cut electricity use by 18%. This was the corrected estimate.
