@@ -1,6 +1,6 @@
 # Duet Evidence
 
-[Open the quote review](https://damienharry.github.io/DamienHarry/demos/duet-evidence/) · [中文说明](README.zh-CN.md) · [Offline CLI](docs/Anchors.md) · [MIT](LICENSE)
+[Open the quote review](https://damienharry.github.io/DamienHarry/demos/duet-evidence/) · [Check an ellipsis](https://damienharry.github.io/DamienHarry/demos/duet-evidence/#gaps) · [中文说明](README.zh-CN.md) · [Offline CLI](docs/Anchors.md) · [MIT](LICENSE)
 
 **The trial changed from 15 ms to 18 ms. The control still says 15 ms.** Searching for the old words finds a real sentence in the wrong experiment. Duet shows the original, what now appears between the same phrases, and other places the quote occurs.
 
@@ -21,6 +21,22 @@ node anchors.cjs examples/original.txt examples/revised.txt examples/highlights.
 ```
 
 **Counts only** omits excerpts, positions and document identifiers. An annotation page contains text, neighboring words and locations. Export creates fresh highlights and omits original comments and identities. Keep your source files. A match verifies a passage of text. Read the original before relying on a conclusion.
+
+## What did the quote leave out?
+
+> The upgrade […] cut electricity use by 18%.
+
+This quote matches both workshop reports, in just one place each. [See the missing words](https://damienharry.github.io/DamienHarry/demos/duet-evidence/#gaps). The correction attributes the saving to a motor replacement. Every word that survived the ellipsis still matches.
+
+[![The first text says the upgrade alone saved electricity. The second says the upgrade had no effect.](docs/gaps-en.png)](https://damienharry.github.io/DamienHarry/demos/duet-evidence/#gaps)
+
+Try [Two readings](https://damienharry.github.io/DamienHarry/demos/duet-evidence/#readings). At 46 characters per omission, one interpretation fits. At 47, a second one hides “Replacing the motor”. Choose **Phrase omitted**, save the complete highlight and compare it across editions.
+
+```sh
+node omissions.cjs examples/omissions/readings.txt examples/omissions/first.txt examples/omissions/revised.txt --watch examples/omissions/phrase.txt --check
+```
+
+This example exits 1 for review. The default report omits text, file names and positions. [See the exact rules, CLI, privacy and independent tests](docs/Omissions.md). Ordinary punctuation stays literal. The new check requires explicit `[…]` or `[...]` markers and makes no judgment about a writer’s intent.
 
 ## Compare two saved answers
 
@@ -103,10 +119,11 @@ For live runs set DEEPSEEK_API_KEY and MOONSHOT_API_KEY in your environment, the
 ```sh
 python -B -m unittest test_duet.py test_highlights.py
 node build.cjs --check
-node --test anchor.test.cjs build.test.cjs
+node --test anchor.test.cjs build.test.cjs gap.test.cjs
+node dev/omission_oracle.cjs
 ```
 
-Edit [src](src) and regenerate the single-file app with `node build.cjs`. Optional [browser checks](browser_test.py) use Playwright and local fixtures. Set `TEST_ENGINE` to `chromium`, `firefox` or `webkit` and run `python browser_test.py`.
+Edit [src](src) and regenerate the single-file app with `node build.cjs`. Optional [highlight checks](browser_test.py) and [omission checks](gap_browser.py) use Playwright and local fixtures. Set `TEST_ENGINE` to `chromium`, `firefox` or `webkit` and run `python browser_test.py`.
 
 ## Contributing
 

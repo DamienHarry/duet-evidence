@@ -1,6 +1,6 @@
 # Duet Evidence
 
-[打开引文核对](https://damienharry.github.io/DamienHarry/demos/duet-evidence/) · [English](README.md) · [文件格式和算法](docs/Anchors.md) · [MIT](LICENSE)
+[打开引文核对](https://damienharry.github.io/DamienHarry/demos/duet-evidence/) · [看看省略了什么](https://damienharry.github.io/DamienHarry/demos/duet-evidence/#gaps-zh) · [English](README.md) · [文件格式和算法](docs/Anchors.md) · [MIT](LICENSE)
 
 **试验组从 15 毫秒改成了 18 毫秒，对照组仍然是 15 毫秒。** 只搜旧句子，能找到完全一样的字，却会指向另一场实验。Duet 把原版引文、新版相同上下文中的文字，以及别处的相同句子放在一起，方便核实。
 
@@ -16,6 +16,22 @@
 4. 全部标注都有去处且没有合并到同一区间后，可以保存整套新版标注。自动判定和人工选择分别计数。未处理完时仍可下载统计。
 
 **分享前检查内容。** 标注文件含引文、附近的文字、位置和由文档生成的标识，导出时不保留原始评论、作者、网址或标签。请保留原始文件。「仅导出统计」省略引文、位置、文件名和文档标识，仍会披露标注数量和状态。
+
+## 两版都能找到的引文，意思还一样吗？
+
+> 这次升级[…]耗电降低了 18%。
+
+[打开车间示例](https://damienharry.github.io/DamienHarry/demos/duet-evidence/#gaps-zh)。初稿与修订稿都能找到前后两段文字，每版都只有一种组合。但把省略的部分读出来，修订稿说升级没有明显效果，省电发生在更换电机后。
+
+[![保留片段用绿色标识，省略内容用浅黄色标识，查找词“更换电机”加下划线。](docs/gaps-zh.png)](https://damienharry.github.io/DamienHarry/demos/duet-evidence/#gaps-zh)
+
+[试试两处匹配](https://damienharry.github.io/DamienHarry/demos/duet-evidence/#readings-zh)。点「上限设为 12」，只能找到初稿。改为 13 就会多出修订稿。选「含查找词」后导出完整标注，可以保留所有被省略的原文。也可以打开[两处省略示例](https://damienharry.github.io/DamienHarry/demos/duet-evidence/#multigap-zh)，逐项查看 4 种组合。
+
+```sh
+node omissions.cjs examples/omissions/readings-zh.txt examples/omissions/first-zh.txt examples/omissions/revised-zh.txt --watch examples/omissions/phrase-zh.txt --check
+```
+
+该例返回 1，提醒复核。默认统计不含原文、文件名或位置。请用 `[…]` 或 `[...]` 标明有意删节的地方，普通省略号按标点匹配。详见[使用方法与限制](docs/Omissions.md#cn-gaps)。
 
 ## 在本机或 CI 核对
 
@@ -68,7 +84,8 @@ node anchors.cjs bench/original.txt examples/resolved.txt bench/highlights.jsonl
 ```sh
 python -B -m unittest test_duet.py test_highlights.py
 node build.cjs --check
-node --test anchor.test.cjs build.test.cjs
+node --test anchor.test.cjs build.test.cjs gap.test.cjs
+node dev/omission_oracle.cjs
 ```
 
 修改 [src](src) 后运行 `node build.cjs` 生成单文件页面。可选[浏览器测试](browser_test.py)使用 Python 和 Playwright，覆盖中英文、手工重选、异常处理、Python 导入及下载后重开。
