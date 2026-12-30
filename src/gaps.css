@@ -1,0 +1,140 @@
+#duetModes button{padding-inline:16px}
+#omissionView{overflow-wrap:anywhere;min-width:0}
+#omissionView .gSplit{justify-content:space-between}
+#omissionView .gNote,#gHelp p{color:var(--muted);font-size:14px;line-height:1.52;margin-top:8px}
+#omissionView .gNote:empty{display:none}
+#omissionView .sheet{padding:19px 22px}
+#omissionView label{font-size:14px;font-weight:620}
+#omissionView input:not([type=checkbox]){display:block;box-sizing:border-box;border:1px solid #a8bdb5;background:#fff;padding:8px 12px;border-radius:7px;min-width:0;max-width:100%;font-size:15px;line-height:1.45;color:var(--ink);width:100%;height:40px;font-weight:420}
+#omissionView input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--teal);flex-shrink:0}
+#omissionView textarea{margin-top:8px;margin-bottom:0}
+#gSamples .tabs{min-width:0;max-width:100%}
+#gEditor,#gSheet,#gBottom{margin-top:18px}
+#gEditor .gPair{margin-top:15px}
+#gEditor>label{display:block;margin-top:10px}
+#gEditor #gRaw{min-height:64px}
+#gEditor .gSplit button{padding:6px 10px;min-height:33px;font-size:13px}
+#gClipping{border-bottom:1px solid #dbe4df;padding-bottom:17px;margin-bottom:14px}
+#gClipping h2,.gEdition .gKicker{text-transform:uppercase;font:600 12px/1.35 var(--mono);letter-spacing:.06em;color:var(--muted)}
+#gModify{min-height:28px;padding-block:2px;font-size:13px}
+#gQuotation{font:560 clamp(23px,2.4vw,31px)/1.37 var(--book);color:#153b38;margin:6px 0 0;text-wrap:pretty}
+:lang(zh) #gQuotation{font-family:inherit;font-weight:650}
+#gQuotation .gHook{display:inline-block;padding:0 .35em;margin:0 .24em;font:600 .88em/1.26 var(--mono);background:#ffedbf;color:#724002;border-radius:6px;border:1px dashed #c6954a}
+#gSettings{align-items:flex-end;gap:12px 18px}
+#gSettings label:not(.gCheck){display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
+#gFind{flex:1 1 210px}
+#gSettings label:nth-child(2){flex:0 1 200px}
+#gSettings .gCheck{min-height:40px;max-width:100%;gap:8px}
+#gSettings button{padding-inline:23px}
+#gSheet #gState{font-size:13px}
+#gError,#gExportNote{font-size:14px;margin-top:13px;padding:11px 13px;border-radius:8px;background:#fff0e5;color:#862e19}
+#gHeadline{margin:24px 0 13px}
+#gVerdict{font-size:21px;line-height:1.35;letter-spacing:-.025em}
+.gLegend{font-size:13px;font-weight:610;gap:7px}
+.gLegend span{padding:4px 8px;border-radius:5px}
+.gPair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.gPair.gSolo{grid-template-columns:minmax(0,1fr)}
+.gPair>*{min-width:0}
+.gEdition{position:relative;display:flex;flex-direction:column;gap:13px;overflow-wrap:anywhere}
+.gEdition .gKicker{color:#61746f}
+.gEdition .gTop{gap:5px}
+.gTop h3{font-size:18px;line-height:1.35}
+.gCounts{font:600 13px/1.4 var(--mono);background:var(--tealSoft);color:var(--tealText);border-radius:6px;padding:6px 9px}
+.gCounts.warn{background:var(--lightGold);color:#754706}
+.gCounts.warn.all{background:var(--lightClay);color:var(--clay)}
+.gEdition .gFinding{font-size:14px;color:var(--tealText);font-weight:590}
+.gFinding.warn{color:#83370f}
+.gFinding strong{font-family:var(--mono)}
+.gBody{line-height:1.63;padding:13px 16px;border-radius:10px;background:#f8faf8;border:1px solid #dce5df}
+.gText,.gAround{white-space:pre-wrap;unicode-bidi:plaintext;tab-size:3}
+.gText{font:500 22px/1.75 var(--book);letter-spacing:-.012em;max-height:293px;overflow:auto}
+:lang(zh) .gText{font-family:inherit;font-size:20px;letter-spacing:normal}
+.gText span,.gText mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-block:.12em}
+.gKept{color:#134d42;background:#dff2e8}
+.gCut{color:#754301;background:#ffefc4}
+.gHit{color:#862816;background:#ffd6c2;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.gZero{color:#714905;background:#ffefc4;display:inline-block;font-family:var(--mono);font-size:13px;padding:1px 4px}
+.gAround{font:14px/1.52 var(--book);color:#536960}
+:lang(zh) .gAround{font-family:inherit;font-size:13px}
+.gAround:first-of-type:not(:empty){margin-bottom:7px}
+.gAround:last-child:not(:empty){margin-top:7px}
+.gWhere{font:13px/1.55 var(--mono);color:var(--muted)}
+.gEdition .gSnip{display:flex;align-items:center;gap:5px 9px;justify-content:space-between;flex-wrap:wrap}
+#omissionView .gEdition button,.gEdition select{font-size:13px;padding:6px 10px;min-height:34px;min-width:0;max-width:100%}
+#omissionView .gEdition .gTight{font-weight:650;color:var(--tealText);text-decoration:underline;text-underline-offset:3px;padding:4px 2px;min-height:30px}
+.gPager{background:#f7f8f5;border-radius:9px;padding:10px 10px;gap:7px}
+.gPager>label{min-width:0;max-width:100%;flex:1 1 140px}
+.gPager select{width:100%;border-radius:6px}
+.gPager .gNumber{flex:1 1 105px;min-width:0;width:100%;max-width:154px}
+#omissionView .gPager input{font-family:var(--mono);font-size:14px;height:34px;text-align:center;padding:5px}
+.gPager .gStats{flex:1 1 100%;font:13px/1.4 var(--mono);color:#395753}
+.gEdition .gFooter{margin-top:auto;border-top:1px solid #e1e8e3;padding-top:13px;gap:7px}
+.gEdition .gFooter button{flex:auto}
+.gCaption{color:var(--muted);font-size:13px;line-height:1.5}
+.gCaption b{font-weight:630;color:var(--ink)}
+#gBottom .gNote{font-size:13px}
+#gBottom>.flex>div:first-child{flex:1 1 360px}
+#gBottom>.flex>div:last-child{gap:8px}
+#gHelp{margin:18px 0 28px}
+#gHelp p{max-width:95ch}
+#gCmd{font:13px/1.5 var(--mono);background:#e8efea;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:8px;margin:9px 0}
+@media(max-width:960px){
+  #duetModes button{padding-inline:9px}
+  .navtools .private{display:none}
+  #omissionView .sheet{padding:15px}
+  .gPair{gap:12px}
+  #gSettings{gap:9px 11px}
+  #gSettings label:nth-child(2){flex-basis:150px}
+  #gSettings button{padding-inline:14px}
+  #omissionView .gPager button{padding-inline:8px}
+}
+@media(max-width:760px){
+  .gPair{grid-template-columns:minmax(0,1fr)}
+  #duetModes{order:5;flex:1 0 100%;margin:5px 0}
+  #duetModes button{min-height:32px}
+  .nav{gap:5px 9px;padding-block:8px}
+  #gSettings label:nth-child(2){flex:0 1 190px}
+  #gSettings label:nth-child(3){flex:1 1 160px}
+  #gRun{flex:1 1 106px}
+  #omissionView .hero{gap:12px}
+  #gSamples .tabs{width:100%}
+  #gSamples button{white-space:normal;flex:1 1 0;min-width:0}
+  #gVerdict{font-size:19px}
+  .gLegend span{padding:3px 6px}
+}
+@media(max-width:510px){
+  #gEditor,#gSheet,#gBottom{margin-top:12px}
+  #omissionView .sheet{padding:14px 13px}
+  #omissionView input:not([type=checkbox]){font-size:16px}
+  #omissionView .hero p,#omissionView .gNote{font-size:13px}
+  #gSettings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #gFind,#gRun{grid-column:1/-1}
+  #gSettings label,#gSettings label span{font-size:13px}
+  #gSettings .gCheck{align-self:end;flex-wrap:nowrap;gap:6px}
+  #gSamples>.flex strong{font-size:13px}
+  #gSamples button{padding:5px 4px;font-size:12px;line-height:1.25}
+  #gHeadline{margin:16px 0 11px}
+  #gQuotation{font-size:21px}
+  .gText,:lang(zh) .gText{font-size:18px}
+  .gBody{padding:11px}
+  .gPager{gap:6px}
+  .gPager>label{flex-basis:100%}
+  #omissionView .gPager input{font-size:16px}
+  .gPager .gNumber{flex-basis:70px}
+  .gEdition{gap:10px}
+  .gTop h3{font-size:16px}
+  #gBottom>.flex>div.flex{flex:1 1 100%}
+  #gBottom button{flex:auto}
+}
+@media(forced-colors:active){
+  .gHit{outline:2px solid Highlight}
+  .gCut{border-bottom:2px dashed CanvasText}
+  #duetModes button[aria-pressed=true]{outline:2px solid Highlight}
+}
+
+.gThreshold{padding:13px 15px;border:1px solid #ccded6;border-radius:9px;background:#f2f8f4}
+.gThreshold h4{margin:0;font-size:15px}
+.gThreshold p{margin:5px 0;color:#37534f;font-size:14px}
+.gThreshold .flex{margin-top:10px;gap:8px}
+.gThreshold button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.gThreshold button[aria-pressed=true]:hover{background:var(--tealDeep)}

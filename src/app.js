@@ -708,8 +708,11 @@ function paint() {
 $("lang").onclick = () => {
   zh = !zh;
   paint();
+  gapPanel.translate();
 };
 compact.addEventListener("change", arrange);
+const gapPanel = setupGaps();
 arrange();
+gapPanel.start();
 paint();
 demo();

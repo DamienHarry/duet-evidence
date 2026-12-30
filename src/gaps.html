@@ -1,0 +1,89 @@
+<div id="omissionView" hidden>
+  <div class="hero flex">
+    <div>
+      <h1 data-g="heading"></h1>
+      <p data-g="intro"></p>
+    </div>
+    <div class="flex">
+      <button class="main" id="gEdit" data-g="edit"></button>
+      <button id="gClear" data-g="clear"></button>
+    </div>
+  </div>
+  <div class="sample flex" id="gSamples">
+    <div class="flex"><span class="tag" data-g="sample"></span><strong data-g="desk"></strong></div>
+    <div class="tabs">
+      <button data-demo-gap="revision" data-g="revision"></button>
+      <button data-demo-gap="mixed" data-g="mixed"></button>
+      <button data-demo-gap="multi" data-g="multi"></button>
+    </div>
+  </div>
+  <section id="gEditor" class="sheet" hidden>
+    <div class="flex gSplit"><h2 data-g="source"></h2><button class="textBtn" id="gCancel" data-g="cancel"></button></div>
+    <label for="gRaw" data-g="quote"></label>
+    <textarea id="gRaw" dir="auto" rows="2" spellcheck="false" autocomplete="off" maxlength="16384"></textarea>
+    <p class="gNote" data-g="rule"></p>
+    <div class="gPair">
+      <div>
+        <div class="flex gSplit"><label for="gFirst" data-g="one"></label>
+          <button id="gOpenA" data-g="openA"></button><input type="file" accept=".txt,.md,text/plain" id="gFileA" hidden></div>
+        <textarea id="gFirst" rows="7" spellcheck="false" autocomplete="off" dir="auto"></textarea>
+      </div>
+      <div>
+        <div class="flex gSplit"><label for="gSecond" data-g="two"></label>
+          <button id="gOpenB" data-g="openB"></button><input type="file" accept=".txt,.md,text/plain" id="gFileB" hidden></div>
+        <textarea id="gSecond" rows="7" spellcheck="false" autocomplete="off" dir="auto"></textarea>
+      </div>
+    </div>
+  </section>
+  <section class="sheet" id="gSheet">
+    <div id="gClipping">
+      <div class="flex gSplit">
+        <h2 data-g="clipped"></h2>
+        <button class="textBtn" id="gModify" data-g="modify"></button>
+      </div>
+      <blockquote id="gQuotation" dir="auto"></blockquote>
+    </div>
+    <div class="flex" id="gSettings">
+      <label id="gFind"><span data-g="watch"></span>
+        <input id="gWatch" dir="auto" type="text" maxlength="1024" autocomplete="off" spellcheck="false"></label>
+      <label><span data-g="cap"></span>
+        <input type="number" inputmode="numeric" id="gCap" min="0" max="2000000" value="280" step="1" autocomplete="off"></label>
+      <label class="flex gCheck"><input type="checkbox" id="gAcross"><span data-g="across"></span></label>
+      <button class="main" id="gRun" data-g="run"></button>
+    </div>
+    <div id="gError" role="alert" hidden></div>
+    <p id="gState" class="gNote" role="status"></p>
+  </section>
+  <div id="gResults" hidden>
+    <div class="flex gSplit" id="gHeadline">
+      <h2 id="gVerdict" aria-live="polite"></h2>
+      <div class="flex gLegend">
+        <span class="gKept" data-g="kept"></span>
+        <span class="gCut" data-g="cut"></span>
+        <span class="gHit" data-g="hit"></span>
+      </div>
+    </div>
+    <div id="gComparisons" class="gPair"></div>
+    <div class="sheet" id="gBottom">
+      <div class="flex gSplit">
+        <div><h2 data-g="save"></h2><p id="gSaveExplain" class="gNote" data-g="saveHelp"></p></div>
+        <div class="flex">
+          <button id="gUseBoth" data-g="handoff"></button>
+          <button class="main" id="gCounts" data-g="counts"></button>
+        </div>
+      </div>
+      <p class="gNote" data-g="share"></p>
+      <p id="gExportNote" role="status" hidden></p>
+    </div>
+  </div>
+  <details id="gHelp">
+    <summary data-g="help"></summary>
+    <p data-g="rule"></p>
+    <p data-g="measure"></p>
+    <p data-g="paths"></p>
+    <p data-g="accuracy"></p>
+    <p data-g="privacy"></p>
+    <p data-g="cli"></p>
+    <pre tabindex="0" role="region" id="gCmd">node omissions.cjs quote.txt original.txt revision.txt --watch phrase.txt --check</pre>
+  </details>
+</div>

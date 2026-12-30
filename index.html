@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Review quotes and highlights across two plain-text editions. Check context, repeated lines and changed values. Local Web Annotation JSON-LD import and export.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OR3bFO4TF+3GxpF7kOKHHGzg9yL/7/M25M04ygj33XM='; style-src 'sha256-GzvWdc93FKc8UkNFyePY3yq24Y9FOCBI6oexbUu9QRw='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Restore omitted words and review highlights across two plain-text editions. Check context, repeated lines and changed values. Local Web Annotation JSON-LD import and export.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BeO1OUhEsMAMhIFm5i9k6fB/+e7plaQCt3XA+TRWhU8='; style-src 'sha256-7BOh6rDfbzD7sCATRlwU3icXWP4wli3ASTR0okSu0a4='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Duet Evidence · Quote review</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23164d47'/%3E%3Cpath fill='%23fffdf7' d='M8 11h10v11l-7 8-3-2 5-7H8zm14 0h10v11l-7 8-3-2 5-7h-5z'/%3E%3C/svg%3E">
 <style>
@@ -258,6 +258,147 @@ footer p{max-width:74ch}
 @media(forced-colors:active){
   .row[aria-current=true],button[aria-pressed=true],mark{outline:2px solid Highlight;outline-offset:-3px}
 }
+
+#duetModes button{padding-inline:16px}
+#omissionView{overflow-wrap:anywhere;min-width:0}
+#omissionView .gSplit{justify-content:space-between}
+#omissionView .gNote,#gHelp p{color:var(--muted);font-size:14px;line-height:1.52;margin-top:8px}
+#omissionView .gNote:empty{display:none}
+#omissionView .sheet{padding:19px 22px}
+#omissionView label{font-size:14px;font-weight:620}
+#omissionView input:not([type=checkbox]){display:block;box-sizing:border-box;border:1px solid #a8bdb5;background:#fff;padding:8px 12px;border-radius:7px;min-width:0;max-width:100%;font-size:15px;line-height:1.45;color:var(--ink);width:100%;height:40px;font-weight:420}
+#omissionView input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--teal);flex-shrink:0}
+#omissionView textarea{margin-top:8px;margin-bottom:0}
+#gSamples .tabs{min-width:0;max-width:100%}
+#gEditor,#gSheet,#gBottom{margin-top:18px}
+#gEditor .gPair{margin-top:15px}
+#gEditor>label{display:block;margin-top:10px}
+#gEditor #gRaw{min-height:64px}
+#gEditor .gSplit button{padding:6px 10px;min-height:33px;font-size:13px}
+#gClipping{border-bottom:1px solid #dbe4df;padding-bottom:17px;margin-bottom:14px}
+#gClipping h2,.gEdition .gKicker{text-transform:uppercase;font:600 12px/1.35 var(--mono);letter-spacing:.06em;color:var(--muted)}
+#gModify{min-height:28px;padding-block:2px;font-size:13px}
+#gQuotation{font:560 clamp(23px,2.4vw,31px)/1.37 var(--book);color:#153b38;margin:6px 0 0;text-wrap:pretty}
+:lang(zh) #gQuotation{font-family:inherit;font-weight:650}
+#gQuotation .gHook{display:inline-block;padding:0 .35em;margin:0 .24em;font:600 .88em/1.26 var(--mono);background:#ffedbf;color:#724002;border-radius:6px;border:1px dashed #c6954a}
+#gSettings{align-items:flex-end;gap:12px 18px}
+#gSettings label:not(.gCheck){display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
+#gFind{flex:1 1 210px}
+#gSettings label:nth-child(2){flex:0 1 200px}
+#gSettings .gCheck{min-height:40px;max-width:100%;gap:8px}
+#gSettings button{padding-inline:23px}
+#gSheet #gState{font-size:13px}
+#gError,#gExportNote{font-size:14px;margin-top:13px;padding:11px 13px;border-radius:8px;background:#fff0e5;color:#862e19}
+#gHeadline{margin:24px 0 13px}
+#gVerdict{font-size:21px;line-height:1.35;letter-spacing:-.025em}
+.gLegend{font-size:13px;font-weight:610;gap:7px}
+.gLegend span{padding:4px 8px;border-radius:5px}
+.gPair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.gPair.gSolo{grid-template-columns:minmax(0,1fr)}
+.gPair>*{min-width:0}
+.gEdition{position:relative;display:flex;flex-direction:column;gap:13px;overflow-wrap:anywhere}
+.gEdition .gKicker{color:#61746f}
+.gEdition .gTop{gap:5px}
+.gTop h3{font-size:18px;line-height:1.35}
+.gCounts{font:600 13px/1.4 var(--mono);background:var(--tealSoft);color:var(--tealText);border-radius:6px;padding:6px 9px}
+.gCounts.warn{background:var(--lightGold);color:#754706}
+.gCounts.warn.all{background:var(--lightClay);color:var(--clay)}
+.gEdition .gFinding{font-size:14px;color:var(--tealText);font-weight:590}
+.gFinding.warn{color:#83370f}
+.gFinding strong{font-family:var(--mono)}
+.gBody{line-height:1.63;padding:13px 16px;border-radius:10px;background:#f8faf8;border:1px solid #dce5df}
+.gText,.gAround{white-space:pre-wrap;unicode-bidi:plaintext;tab-size:3}
+.gText{font:500 22px/1.75 var(--book);letter-spacing:-.012em;max-height:293px;overflow:auto}
+:lang(zh) .gText{font-family:inherit;font-size:20px;letter-spacing:normal}
+.gText span,.gText mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-block:.12em}
+.gKept{color:#134d42;background:#dff2e8}
+.gCut{color:#754301;background:#ffefc4}
+.gHit{color:#862816;background:#ffd6c2;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.gZero{color:#714905;background:#ffefc4;display:inline-block;font-family:var(--mono);font-size:13px;padding:1px 4px}
+.gAround{font:14px/1.52 var(--book);color:#536960}
+:lang(zh) .gAround{font-family:inherit;font-size:13px}
+.gAround:first-of-type:not(:empty){margin-bottom:7px}
+.gAround:last-child:not(:empty){margin-top:7px}
+.gWhere{font:13px/1.55 var(--mono);color:var(--muted)}
+.gEdition .gSnip{display:flex;align-items:center;gap:5px 9px;justify-content:space-between;flex-wrap:wrap}
+#omissionView .gEdition button,.gEdition select{font-size:13px;padding:6px 10px;min-height:34px;min-width:0;max-width:100%}
+#omissionView .gEdition .gTight{font-weight:650;color:var(--tealText);text-decoration:underline;text-underline-offset:3px;padding:4px 2px;min-height:30px}
+.gPager{background:#f7f8f5;border-radius:9px;padding:10px 10px;gap:7px}
+.gPager>label{min-width:0;max-width:100%;flex:1 1 140px}
+.gPager select{width:100%;border-radius:6px}
+.gPager .gNumber{flex:1 1 105px;min-width:0;width:100%;max-width:154px}
+#omissionView .gPager input{font-family:var(--mono);font-size:14px;height:34px;text-align:center;padding:5px}
+.gPager .gStats{flex:1 1 100%;font:13px/1.4 var(--mono);color:#395753}
+.gEdition .gFooter{margin-top:auto;border-top:1px solid #e1e8e3;padding-top:13px;gap:7px}
+.gEdition .gFooter button{flex:auto}
+.gCaption{color:var(--muted);font-size:13px;line-height:1.5}
+.gCaption b{font-weight:630;color:var(--ink)}
+#gBottom .gNote{font-size:13px}
+#gBottom>.flex>div:first-child{flex:1 1 360px}
+#gBottom>.flex>div:last-child{gap:8px}
+#gHelp{margin:18px 0 28px}
+#gHelp p{max-width:95ch}
+#gCmd{font:13px/1.5 var(--mono);background:#e8efea;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:8px;margin:9px 0}
+@media(max-width:960px){
+  #duetModes button{padding-inline:9px}
+  .navtools .private{display:none}
+  #omissionView .sheet{padding:15px}
+  .gPair{gap:12px}
+  #gSettings{gap:9px 11px}
+  #gSettings label:nth-child(2){flex-basis:150px}
+  #gSettings button{padding-inline:14px}
+  #omissionView .gPager button{padding-inline:8px}
+}
+@media(max-width:760px){
+  .gPair{grid-template-columns:minmax(0,1fr)}
+  #duetModes{order:5;flex:1 0 100%;margin:5px 0}
+  #duetModes button{min-height:32px}
+  .nav{gap:5px 9px;padding-block:8px}
+  #gSettings label:nth-child(2){flex:0 1 190px}
+  #gSettings label:nth-child(3){flex:1 1 160px}
+  #gRun{flex:1 1 106px}
+  #omissionView .hero{gap:12px}
+  #gSamples .tabs{width:100%}
+  #gSamples button{white-space:normal;flex:1 1 0;min-width:0}
+  #gVerdict{font-size:19px}
+  .gLegend span{padding:3px 6px}
+}
+@media(max-width:510px){
+  #gEditor,#gSheet,#gBottom{margin-top:12px}
+  #omissionView .sheet{padding:14px 13px}
+  #omissionView input:not([type=checkbox]){font-size:16px}
+  #omissionView .hero p,#omissionView .gNote{font-size:13px}
+  #gSettings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #gFind,#gRun{grid-column:1/-1}
+  #gSettings label,#gSettings label span{font-size:13px}
+  #gSettings .gCheck{align-self:end;flex-wrap:nowrap;gap:6px}
+  #gSamples>.flex strong{font-size:13px}
+  #gSamples button{padding:5px 4px;font-size:12px;line-height:1.25}
+  #gHeadline{margin:16px 0 11px}
+  #gQuotation{font-size:21px}
+  .gText,:lang(zh) .gText{font-size:18px}
+  .gBody{padding:11px}
+  .gPager{gap:6px}
+  .gPager>label{flex-basis:100%}
+  #omissionView .gPager input{font-size:16px}
+  .gPager .gNumber{flex-basis:70px}
+  .gEdition{gap:10px}
+  .gTop h3{font-size:16px}
+  #gBottom>.flex>div.flex{flex:1 1 100%}
+  #gBottom button{flex:auto}
+}
+@media(forced-colors:active){
+  .gHit{outline:2px solid Highlight}
+  .gCut{border-bottom:2px dashed CanvasText}
+  #duetModes button[aria-pressed=true]{outline:2px solid Highlight}
+}
+
+.gThreshold{padding:13px 15px;border:1px solid #ccded6;border-radius:9px;background:#f2f8f4}
+.gThreshold h4{margin:0;font-size:15px}
+.gThreshold p{margin:5px 0;color:#37534f;font-size:14px}
+.gThreshold .flex{margin-top:10px;gap:8px}
+.gThreshold button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.gThreshold button[aria-pressed=true]:hover{background:var(--tealDeep)}
 </style>
 </head>
 <body>
@@ -266,6 +407,10 @@ footer p{max-width:74ch}
     <div class="brand">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="currentColor"/><path fill="#fffdf7" d="M8 11h10v11l-7 8-3-2 5-7H8zm14 0h10v11l-7 8-3-2 5-7h-5z"/></svg>
       Duet Evidence
+    </div>
+    <div class="tabs" id="duetModes">
+      <button id="showHighlights" data-g="highlights"></button>
+      <button id="showGaps" data-g="omissions"></button>
     </div>
     <div class="flex navtools">
       <span class="private" data-l="local"></span>
@@ -276,6 +421,7 @@ footer p{max-width:74ch}
 </header>
 
 <main class="frame">
+  <div id="editionView">
   <div class="hero flex">
     <div>
       <h1 data-l="title"></h1>
@@ -446,6 +592,97 @@ footer p{max-width:74ch}
       </div>
     </div>
   </details>
+  </div>
+  <div id="omissionView" hidden>
+  <div class="hero flex">
+    <div>
+      <h1 data-g="heading"></h1>
+      <p data-g="intro"></p>
+    </div>
+    <div class="flex">
+      <button class="main" id="gEdit" data-g="edit"></button>
+      <button id="gClear" data-g="clear"></button>
+    </div>
+  </div>
+  <div class="sample flex" id="gSamples">
+    <div class="flex"><span class="tag" data-g="sample"></span><strong data-g="desk"></strong></div>
+    <div class="tabs">
+      <button data-demo-gap="revision" data-g="revision"></button>
+      <button data-demo-gap="mixed" data-g="mixed"></button>
+      <button data-demo-gap="multi" data-g="multi"></button>
+    </div>
+  </div>
+  <section id="gEditor" class="sheet" hidden>
+    <div class="flex gSplit"><h2 data-g="source"></h2><button class="textBtn" id="gCancel" data-g="cancel"></button></div>
+    <label for="gRaw" data-g="quote"></label>
+    <textarea id="gRaw" dir="auto" rows="2" spellcheck="false" autocomplete="off" maxlength="16384"></textarea>
+    <p class="gNote" data-g="rule"></p>
+    <div class="gPair">
+      <div>
+        <div class="flex gSplit"><label for="gFirst" data-g="one"></label>
+          <button id="gOpenA" data-g="openA"></button><input type="file" accept=".txt,.md,text/plain" id="gFileA" hidden></div>
+        <textarea id="gFirst" rows="7" spellcheck="false" autocomplete="off" dir="auto"></textarea>
+      </div>
+      <div>
+        <div class="flex gSplit"><label for="gSecond" data-g="two"></label>
+          <button id="gOpenB" data-g="openB"></button><input type="file" accept=".txt,.md,text/plain" id="gFileB" hidden></div>
+        <textarea id="gSecond" rows="7" spellcheck="false" autocomplete="off" dir="auto"></textarea>
+      </div>
+    </div>
+  </section>
+  <section class="sheet" id="gSheet">
+    <div id="gClipping">
+      <div class="flex gSplit">
+        <h2 data-g="clipped"></h2>
+        <button class="textBtn" id="gModify" data-g="modify"></button>
+      </div>
+      <blockquote id="gQuotation" dir="auto"></blockquote>
+    </div>
+    <div class="flex" id="gSettings">
+      <label id="gFind"><span data-g="watch"></span>
+        <input id="gWatch" dir="auto" type="text" maxlength="1024" autocomplete="off" spellcheck="false"></label>
+      <label><span data-g="cap"></span>
+        <input type="number" inputmode="numeric" id="gCap" min="0" max="2000000" value="280" step="1" autocomplete="off"></label>
+      <label class="flex gCheck"><input type="checkbox" id="gAcross"><span data-g="across"></span></label>
+      <button class="main" id="gRun" data-g="run"></button>
+    </div>
+    <div id="gError" role="alert" hidden></div>
+    <p id="gState" class="gNote" role="status"></p>
+  </section>
+  <div id="gResults" hidden>
+    <div class="flex gSplit" id="gHeadline">
+      <h2 id="gVerdict" aria-live="polite"></h2>
+      <div class="flex gLegend">
+        <span class="gKept" data-g="kept"></span>
+        <span class="gCut" data-g="cut"></span>
+        <span class="gHit" data-g="hit"></span>
+      </div>
+    </div>
+    <div id="gComparisons" class="gPair"></div>
+    <div class="sheet" id="gBottom">
+      <div class="flex gSplit">
+        <div><h2 data-g="save"></h2><p id="gSaveExplain" class="gNote" data-g="saveHelp"></p></div>
+        <div class="flex">
+          <button id="gUseBoth" data-g="handoff"></button>
+          <button class="main" id="gCounts" data-g="counts"></button>
+        </div>
+      </div>
+      <p class="gNote" data-g="share"></p>
+      <p id="gExportNote" role="status" hidden></p>
+    </div>
+  </div>
+  <details id="gHelp">
+    <summary data-g="help"></summary>
+    <p data-g="rule"></p>
+    <p data-g="measure"></p>
+    <p data-g="paths"></p>
+    <p data-g="accuracy"></p>
+    <p data-g="privacy"></p>
+    <p data-g="cli"></p>
+    <pre tabindex="0" role="region" id="gCmd">node omissions.cjs quote.txt original.txt revision.txt --watch phrase.txt --check</pre>
+  </details>
+</div>
+
   <footer class="flex">
     <p data-l="footer"></p>
     <a href="https://github.com/DamienHarry/duet-evidence" target="_blank" rel="noopener noreferrer" data-l="github"></a>
@@ -954,7 +1191,674 @@ const Anchor = (() => {
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Anchor;
 
-const examples = {"original.txt":"Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 15 ms. The lamp was steady.\n\nCalibration. The scale reads 20 micrometres. Read the center line.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nAppendix. The spare lamp was blue. Check the label.\n","revised.txt":"Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nLens C. Thirty frames were kept. Noise was high.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 18 ms. The lamp was steady.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nCalibration. The scale reads\n20 micrometres. Read the center line.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nField note. Inspect the baseline. Repeat tomorrow.\n","resolved.txt":"Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nLens C. Thirty frames were kept. Noise was high.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 15 ms. The lamp was steady.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nCalibration. The scale reads\n20 micrometres. Read the center line.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nAppendix. The spare lamp was blue. Check the label.\n","highlights.jsonld":"{\n  \"@context\": \"http://www.w3.org/ns/anno.jsonld\",\n  \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlights-rBhZJbxZgghfORswCrbZY8TShzTJ5m5SYtDK-ydH1r8\",\n  \"type\": \"AnnotationPage\",\n  \"items\": [\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-34-57\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"The focus stayed sharp.\",\n            \"prefix\": \"tics lab · bench record\\nLens A. \",\n            \"suffix\": \" No refocus was needed.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 34,\n            \"end\": 57\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-145-169\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"Thirty frames were kept.\",\n            \"prefix\": \"Lens B. \",\n            \"suffix\": \" Noise was low.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 145,\n            \"end\": 169\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-197-216\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"Exposure was 15 ms.\",\n            \"prefix\": \"Trial run. \",\n            \"suffix\": \" The lamp was steady.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 197,\n            \"end\": 216\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-252-283\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"The scale reads 20 micrometres.\",\n            \"prefix\": \"Calibration. \",\n            \"suffix\": \" Read the center line.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 252,\n            \"end\": 283\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-319-340\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"Inspect the baseline.\",\n            \"prefix\": \"Field note. \",\n            \"suffix\": \" Repeat tomorrow.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 319,\n            \"end\": 340\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-369-393\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"The spare lamp was blue.\",\n            \"prefix\": \"Appendix. \",\n            \"suffix\": \" Check the label.\\n\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 369,\n            \"end\": 393\n          }\n        ]\n      }\n    }\n  ]\n}\n"};
+/* Recover the missing spans of an explicitly abridged quotation.
+   No regular expressions come from the user and no text leaves the process. */
+"use strict";
+const GapQuotes = (anchor => {
+  const limits = Object.freeze({
+    pieces: 16, quote: 8192, phrase: 512, gap: anchor.limits.text,
+    hits: 80000, defaultGap: 280
+  });
+  const messages = {
+    quote: ["Give two to sixteen nonempty fragments separated by […] or [...]. Leave off the outer quotation marks.",
+            "输入 2 至 16 个非空片段，片段间用 […] 或 [...] 分隔。请去掉外层引号。"],
+    watch: ["Use a short literal phrase, up to 512 code points.", "查找词最长 512 个字符。"],
+    option: ["Use a whole number from 0 to 2,000,000 for each omission.", "每处省略上限须为 0 到 2,000,000 的整数。"],
+    rank: ["Choose a valid placement number.", "请选择范围内的位置组合序号。"],
+    hits: ["Too many occurrences. Use longer fragments, a longer search phrase or a shorter passage.",
+           "命中位置过多，请加长片段或查找词，或缩短原文。"]
+  };
+  class Problem extends Error {
+    constructor(code) { super(messages[code][0]); this.code = code; }
+    format(zh=false) { return messages[this.code][+zh]; }
+  }
+  const need = (ok, code) => { if (!ok) throw new Problem(code); };
+  // Fold only whitespace. Case, punctuation, composition and accents are literal.
+  const fold = str => str.replace(/\p{White_Space}+/gu, " ").replace(/^ | $/g, "");
+  function literal(value, limit, code) {
+    need(typeof value === "string" && value.length <= limit * 2 &&
+      !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ud800-\udfff]/u.test(value) &&
+      Array.from(value).length <= limit, code);
+    return fold(value);
+  }
+  function parse(raw) {
+    const quote = literal(raw, limits.quote, "quote");
+    const parts = quote.split(/\[ ?(?:…|\.{3}) ?\]/u).map(fold);
+    need(parts.length >= 2 && parts.length <= limits.pieces && parts.every(Boolean), "quote");
+    return parts;
+  }
+  function breaks(doc) {
+    const edges = [];
+    // Paragraph boundaries are blank lines. Single wrapped lines stay together.
+    for (const m of doc.text.matchAll(/\n[^\S\n]*\n(?:[^\S\n]*\n)*/gu)) edges.push(doc.point(m.index));
+    return edges;
+  }
+  function locate(text, quote, watch="") {
+    const parts = parse(quote), phrase = literal(watch, limits.phrase, "watch");
+    const doc = anchor.prepare(text);
+    const edges = breaks(doc);
+    let budget = limits.hits;
+    function find(term) {
+      const hits = [];
+      let start = 0, barrier = 0;
+      for (;;) {
+        const at = doc.search.indexOf(term, start);
+        if (at < 0) return hits;
+        need(--budget >= 0, "hits");
+        const a = doc.original(at), b = doc.original(at + term.length);
+        while (barrier < edges.length && edges[barrier] < a) barrier++;
+        hits.push({start:a, end:b, block:barrier, spans:barrier < edges.length && edges[barrier] < b});
+        // Overlapping occurrences can participate in different placements.
+        start = at + 1;
+      }
+    }
+    return {doc, parts, phrase, layers:parts.map(find), watched:phrase ? find(phrase) : []};
+  }
+
+  // A bit for each kind of prefix. Bit 1 means still clear, bit 2 means
+  // the watched phrase has already been hidden. At a right endpoint,
+  // the latest watch that has ended splits predecessor positions in two.
+  // Keep the latest reachable end of each type. If that end is too old,
+  // every earlier end of the same type is also outside the cap.
+  function reachable(layers, watched, cap, across) {
+    if (!layers[0].length) return 0;
+    let yes=new Uint8Array(layers[0].length).fill(1), mask=1;
+    for (let i=1;i<layers.length;i++) {
+      const prev=layers[i-1], next=layers[i];
+      const reach=new Uint8Array(next.length);
+      let pos=0, eligible=0, match=0, edge=-1;
+      let priorClear=null, priorHidden=null, justHidden=null;
+      mask=0;
+      for (let k=0;k<next.length;k++) {
+        const node=next[k];
+        while (pos<prev.length && prev[pos].end<=node.start) {
+          if (yes[pos]&1) priorClear=prev[pos];
+          if (yes[pos]&2) priorHidden=prev[pos];
+          pos++;
+        }
+        while (match<watched.length && watched[match].end<=node.start) edge=watched[match++].start;
+        while (eligible<pos && prev[eligible].end<=edge) {
+          if (yes[eligible]) justHidden=prev[eligible];
+          eligible++;
+        }
+        const earliest=node.start-cap;
+        if (priorClear && priorClear.end>edge && priorClear.end>=earliest &&
+            (across || priorClear.block===node.block)) reach[k]|=1;
+        if ((priorHidden && priorHidden.end>=earliest && (across || priorHidden.block===node.block)) ||
+            (justHidden && justHidden.end>=earliest && (across || justHidden.block===node.block))) reach[k]|=2;
+        mask|=reach[k];
+      }
+      if (!mask) return 0;
+      yes=reach;
+    }
+    return mask;
+  }
+  function bounds(layers, source, across) {
+    const memo=new Map();
+    function at(cap) {
+      if (!memo.has(cap)) memo.set(cap,reachable(layers,source.watched,cap,across));
+      return memo.get(cap);
+    }
+    function first(bit) {
+      let a=0, b=source.doc.size;
+      if (!(at(b)&bit)) return null;
+      while (a<b) {
+        const mid=(a+b)>>>1;
+        if (at(mid)&bit) b=mid;
+        else a=mid+1;
+      }
+      return a;
+    }
+    const clearAt=first(1), hiddenAt=first(2);
+    const minimum=clearAt===null ? hiddenAt : hiddenAt===null ? clearAt : Math.min(clearAt,hiddenAt);
+    return {minimum,clearAt:source.phrase?clearAt:null,hiddenAt};
+  }
+  // Every left occurrence has a contiguous interval of possible right
+  // occurrences. Once the gap contains one literal hit, all longer gaps
+  // from that same left occurrence contain it as well.
+  function connect(left, right, watched, cap, across) {
+    let lo=0, hi=0, cut=0, match=0;
+    for (const node of left) {
+      while (lo < right.length && right[lo].start < node.end) lo++;
+      hi = Math.max(hi, lo);
+      while (hi < right.length && right[hi].start <= node.end + cap &&
+          (across || right[hi].block === node.block)) hi++;
+      while (match < watched.length && watched[match].start < node.end) match++;
+      const first = watched[match];
+      cut = Math.max(cut, lo);
+      if (first) {
+        while (cut < hi && right[cut].start < first.end) cut++;
+      } else cut = hi;
+      Object.assign(node, {lo, hi, cut, first:first && cut < hi ? first : null});
+    }
+  }
+  function suffix(nodes, next) {
+    const all=[0n], clear=[0n];
+    for (const node of nodes) {
+      const count = next ? next.all[node.hi]-next.all[node.lo] : 1n;
+      const safe = next ? next.clear[node.cut]-next.clear[node.lo] : 1n;
+      all.push(all[all.length-1]+count);
+      clear.push(clear[clear.length-1]+safe);
+    }
+    return {nodes, all, clear};
+  }
+  function solve(source, {cap=limits.defaultGap, across=false}={}) {
+    need(Number.isInteger(cap) && cap >= 0 && cap <= limits.gap && typeof across === "boolean", "option");
+    const layers = source.layers.map(hits => hits.filter(c => across || !c.spans).map(c => ({...c})));
+    const thresholds = bounds(layers, source, across);
+    const steps = Array(layers.length);
+    for (let i = layers.length-1; i >= 0; i--) {
+      if (i+1 < layers.length) connect(layers[i], layers[i+1], source.watched, cap, across);
+      steps[i] = suffix(layers[i], steps[i+1]);
+    }
+    const ways = steps[0].all.at(-1);
+    const clear = steps[0].clear.at(-1);
+    const hidden = ways-clear;
+    const state = !ways ? "missing" : !source.phrase ? "unchecked" :
+      !hidden ? "none" : !clear ? "every" : "some";
+    return {source, cap, across, steps, ways, clear, hidden, state, ...thresholds};
+  }
+  const inspect = (text, quote, options={}) => solve(locate(text, quote, options.watch), options);
+  const prefix = (step, kind, i) => kind==="hidden" ? step.all[i]-step.clear[i] :
+    kind==="clear" ? step.clear[i] : step.all[i];
+  // Return a 1-based placement in source order, optionally restricted to
+  // paths with or without the search phrase in an omission. No path list.
+  function pick(model, number=1n, kind="all") {
+    need(kind==="all" || (!!model.source.phrase && (kind==="clear" || kind==="hidden")), "rank");
+    const total = kind==="all" ? model.ways : model[kind];
+    need(typeof number==="bigint" && number > 0n && number <= total, "rank");
+    const parts=[], gaps=[];
+    let rank=number, mode=kind, prev=null;
+    for (const step of model.steps) {
+      let lo=prev ? prev.lo : 0, hi=prev ? prev.hi : step.nodes.length;
+      if (prev && mode==="clear") hi=prev.cut;
+      if (prev && mode==="hidden") {
+        // The first block has to hide the phrase later. In the second
+        // the current gap already contains it, freeing all remaining edges.
+        const before=prefix(step,"hidden",prev.cut)-prefix(step,"hidden",lo);
+        if (rank > before) {
+          rank-=before; mode="all"; lo=prev.cut;
+        } else hi=prev.cut;
+      }
+      const target=prefix(step,mode,lo)+rank;
+      while (lo < hi) {
+        const mid=(lo+hi)>>>1;
+        if (prefix(step,mode,mid+1) < target) lo=mid+1;
+        else hi=mid;
+      }
+      const node=step.nodes[lo];
+      rank=target-prefix(step,mode,lo);
+      if (prev) {
+        const hit=lo>=prev.cut ? prev.first : null;
+        gaps.push({start:prev.end, end:node.start, hit:hit ? {start:hit.start, end:hit.end} : null});
+      }
+      parts.push({start:node.start, end:node.end});
+      prev=node;
+    }
+    return {parts, gaps, start:parts[0].start, end:parts.at(-1).end, number, kind, total};
+  }
+  function counts(model) {
+    const {cap, across, source, ways, hidden, clear, state, minimum} = model;
+    return {format:"duet-omissions/1", unit:"code-points", parts:source.parts.length, cap, across,
+      placements:String(ways), minimum, state,
+      minimumContaining:model.hiddenAt, minimumWithout:model.clearAt,
+      containing:source.phrase ? String(hidden) : null,
+      without:source.phrase ? String(clear) : null};
+  }
+  function passage(model, choice, words=false) {
+    const doc=model.source.doc;
+    const at = value => ({
+      start:value.start, end:value.end, ...doc.at(value.start),
+      ...(words ? {text:doc.slice(value.start,value.end)} : {})
+    });
+    return {number:String(choice.number), kind:choice.kind, total:String(choice.total),
+      parts:choice.parts.map(at),gaps:choice.gaps.map(g => ({...at(g), firstHit:g.hit ? at(g.hit) : null}))};
+  }
+  // Only call the gap contents unchanged when both editions have a
+  // unique placement. Compare the actual omitted text (including spaces).
+  function comparison(first, second) {
+    if (!first.ways || (second && !second.ways)) return "missing";
+    if (first.ways !== 1n || (second && second.ways !== 1n)) return "multiple";
+    if (!second) return "unique";
+    const a=pick(first), b=pick(second);
+    const raw=(m,r)=>m.source.doc.slice(r.start,r.end);
+    return a.gaps.length === b.gaps.length && a.gaps.every((g,i)=>
+      raw(first,g) === raw(second,b.gaps[i])) ? "unchanged" : "changed";
+  }
+  function report(models) {
+    const verdict=comparison(...models);
+    const review=!["unique","unchanged"].includes(verdict) || models.some(m=>m.hidden);
+    return {format:"duet-gap-review/1", verdict, review, editions:models.map(counts)};
+  }
+  async function annotation(model, selected) {
+    const doc=model.source.doc;
+    const mark=anchor.mark(doc,selected.start,selected.end);
+    return anchor.annotationPage(doc,[mark]);
+  }
+  return Object.freeze({limits, Problem, parse, locate, solve, inspect, pick, counts, passage, comparison, report, annotation});
+})(typeof module!=="undefined" && module.exports ? require("./anchor.cjs") : Anchor);
+if (typeof module!=="undefined" && module.exports) module.exports=GapQuotes;
+
+// Quotation review shares the host's normalized text and Web Annotation export.
+function setupGaps(){
+  const G=GapQuotes;
+  const dic={
+    highlights:["Highlights","标注迁移"],omissions:["Omissions","引文省略"],
+    heading:["What did the quote leave out?","省略号里藏了什么？"],
+    intro:["Restore the words between quoted fragments and check them against another edition.",
+      "找回引文省去的内容，核对改版前后，省略号是否隐去了另一层意思。"],
+    edit:["Check your own quote","核对自己的引文"],clear:["Clear here","清空本页"],
+    sample:["EXAMPLE","示例"],desk:["Workshop notes","车间试验记录"],
+    revision:["Correction","改版前后"],mixed:["Two readings","两处匹配"],multi:["Two gaps","两处省略"],
+    openA:["Open A","打开 A"],openB:["Open B","打开 B"],
+    source:["Compare plain texts","核对纯文本"],cancel:["Back","返回"],
+    quote:["Abridged quotation","带省略标记的引文"],
+    rule:["Use […] or [...] between fragments. Leave off outer quotation marks. Ordinary ellipses are literal punctuation. Case and punctuation must match. Runs of whitespace are treated as one space.",
+      "在片段之间用 […] 或 [...]，去掉外层引号。未加方括号的省略号按普通标点处理。大小写和标点需一致，连续空白按一个空格匹配。"],
+    one:["A · Original text","A · 原文"],two:["B · Revision (optional)","B · 修订稿（可选）"],
+    clipped:["As quoted","摘录"],modify:["Edit text","编辑原文"],
+    watch:["Look for a phrase in the omissions","查找被省去的词句"],cap:["Max per gap","每处最多字符"],
+    across:["Allow paragraph breaks","允许跨段"],run:["Check quote","核对引文"],
+    kept:["Quoted","保留片段"],cut:["Omitted","省略内容"],hit:["Phrase","查找词"],
+    save:["Keep the context","保留上下文"],handoff:["Compare full quote →","核对完整引文 →"],counts:["↓ Counts JSON","↓ 统计 JSON"],
+    saveHelp:["Send the full passage selected in A to the highlight review or save the counts for both texts.",
+      "可把 A 中选定的完整段落交给标注迁移工具，或保存两版统计。"],
+    oneHelp:["Save a Web Annotation above to preserve the full passage, or export the counts only.",
+      "用上方的网页标注保留完整段落，或仅导出统计。"],
+    share:["Counts omit the text, positions and file names. Web Annotations include all intervening words and nearby text. Read them before sharing.",
+      "统计不含原文、位置和文件名。网页标注含完整引文、省略的内容和相邻文字，分享前请检查。"],
+    help:["How matches are counted, privacy and limits","匹配方法、隐私与限制"],
+    measure:["The cap applies to each omission, including spaces and punctuation. Count Unicode code points after normalizing line endings. Adjacent phrases can leave a gap of zero. A blank line separates paragraphs. A fragment cannot cross it unless paragraph breaks are allowed.",
+      "每处上限包含空格和标点，统一换行后按 Unicode 码点计数。相邻的两个片段可以省略 0 个字符。空行分段，默认保留片段和省略部分都不可跨段。"],
+    paths:["Each placement is a distinct sequence of ordered, non-overlapping fragment positions. Select any placement by number. The minimum is the smallest per-gap cap that admits any placement, with the paragraph setting unchanged.",
+      "片段必须依次出现且不能重叠。任意一个片段的位置不同，就算一种组合。可输入序号直接跳转。「最小上限」指在当前跨段设置下，至少能找到一种组合的最小数值。"],
+    accuracy:["A placement counts once if a complete literal search phrase occurs anywhere inside a single gap. It can be part of a word. Only the first hit in each gap is marked. The two-edition verdict compares raw omitted words, including whitespace, when both placements are unique. It cannot determine whether a claim follows from a source.",
+      "查找词完整落在同一处省略内才算命中，可以是单词的一部分。每组只计一次，每处只标出第一次命中。两版都只有一种组合时，逐字比较被省去的内容，保留空白差异。是否断章取义仍需自己判断。"],
+    privacy:["Clearing a view affects only that view. If you sent text to Highlights, clear that copy separately. Each plain text can be up to 2 MB. Use 2–16 fragments in 8,192 code points, a search phrase of up to 512 and up to 80,000 literal hits per edition. A full highlight is limited to 4,096 code points. Save app excludes your input.",
+      "两页分别清空。若将引文送到标注迁移工具，请单独清空那里的文本。每份纯文本最多 2 MB，引文共 2 至 16 个片段，限 8,192 个码点。查找词最多 512 个码点，每版最多 80,000 次字面命中。完整标注限 4,096 个码点。离线版不含输入。"],
+    cli:["For a read-only check with Node.js, save the clipped quote and optional search phrase in their own UTF-8 files.",
+      "如需用 Node.js 执行只读检查，请将引文和可选查找词各存为一个 UTF-8 文件。"],
+    compare:["The gaps differ across editions","两版省去的内容不同"],unchanged:["Both editions omit the same text","两版省去的内容相同"],
+    multiple:["More than one reading fits","这段引文有多种位置组合"],unique:["One placement fits","只有一组位置匹配"],
+    missing:["No complete placement under these rules","当前条件下找不到完整组合"],
+    first:["A · Original","A · 原文"],second:["B · Revision","B · 修订稿"],
+    changed:["The retained fragments match in both texts. Compare what the ellipsis hides.","两版都能逐一找到保留的片段。请比较省略号里的内容。"],
+    single:["Compare the highlighted words with the fragment on each side.","请把标出的内容和两侧的引文连起来读。"],
+    choose:["Review each position or select the placements that omit the search phrase.","可以逐项查看，也可筛选省略部分含查找词的组合。"],
+    miss:["Check the fragments, increase the gap limit or allow paragraph breaks.","请核对片段，调大每处上限或允许跨段。"],
+    count:["All placements","全部组合"],hidden:["Phrase omitted","含查找词"],away:["No phrase in gap","不含查找词"],
+    watchHint:["Optional phrase","查找词（可选）"],waiting:["Paste a quote and at least one source. Files stay on this device.","请输入引文和至少一份原文。文件在本机处理。"],
+    pending:["The text or rules changed. Run the check again.","文本或规则已改变，请重新核对。"],
+    busy:["Reading local text…","正在读取本地文本…"],badFile:["Choose a valid UTF-8 plain text file.","请选择有效的 UTF-8 纯文本。"],
+    invalid:["Cannot complete this check. Verify the text and settings.","无法完成本次核对。请检查文本和设置。"],
+    saveMark:["↓ Full highlight","↓ 完整标注"],saveSource:["↓ Source text","↓ 原文"],
+    tooLong:["The selected passage exceeds 4,096 code points. Choose a shorter passage to export a highlight.",
+      "选中段落超过 4,096 个码点，请缩短后再导出标注。"],
+    unavailable:["No placement in this edition. Check the words or the current paragraph setting.",
+      "此版本找不到完整组合。请检查片段和跨段设置。"],
+    placeholder:["The upgrade […] cut electricity use by 18%.","这次升级[…]耗电降低了 18%。"],
+    discard:["Replace the text you entered in this view?","替换在此页面输入的文字？"]
+  };
+  const t=k=>local(...dic[k]);
+  const set=(id,s)=>{$(id).textContent=s;};
+  const pressed=(e,v)=>e.setAttribute("aria-pressed",String(v));
+  const active=()=>!$("omissionView").hidden;
+  const show=(id,v)=>{$(id).hidden=!v;};
+  const button=(label,click,cls="")=>{
+    const b=node("button",label,cls);b.type="button";b.onclick=click;return b;
+  };
+  let models=[], selected=[], example="", editing=false, custom=false, pending=false, failure=null;
+  let readId=0, actionId=0, reading=false, visited=false;
+  const controls=["gRaw","gFirst","gSecond","gCap","gWatch","gAcross"];
+  const pack=()=>controls.map(id=>id==="gAcross"?$(id).checked:$(id).value);
+  const fields=values=>controls.forEach((id,i)=>{
+    if(id==="gAcross")$(id).checked=values[i];
+    else $(id).value=values[i];
+  });
+  let backup=null;
+  const word=(n,en,cn)=>zh?String(n)+cn:String(n)+" "+en+(String(n)==="1"?"":"s");
+  const formatIssue=e=>e instanceof Anchor.Problem||e instanceof G.Problem?e.format(zh):t(e||"invalid");
+  const defaultPick=()=>({mode:"all",rank:1n});
+  function state(){
+    document.querySelectorAll("[data-g]").forEach(n=>{n.textContent=t(n.dataset.g);});
+    document.querySelectorAll("[data-demo-gap]").forEach(n=>pressed(n,n.dataset.demoGap===example));
+    pressed($("showGaps"),active());pressed($("showHighlights"),!active());
+    $("gWatch").placeholder=t("watchHint");$("gRaw").placeholder=t("placeholder");
+    $("gCmd").setAttribute("aria-label",t("cli"));
+    show("gEditor",editing);show("gCancel",!!backup);show("gEdit",!editing);
+    show("gClipping",!editing&&(models.length>0||pending));
+    if(!editing&&pending&&!models.length)drawQuote(G.parse($("gRaw").value));
+    show("gError",failure);set("gError",failure?formatIssue(failure):"");
+    $("gRun").disabled=reading;
+    set("gState",reading?t("busy"):pending?t("pending"):!models.length?t("waiting"):"");
+    show("gResults",models.length>0);
+    $("gCounts").disabled=!models.length;
+    $("gUseBoth").disabled=models.length!==2;
+    if(models.length)render();
+  }
+  function discard(){
+    models=[];selected=[];failure=null;actionId++;
+    $("gComparisons").replaceChildren();$("gQuotation").replaceChildren();
+    show("gExportNote",false);set("gExportNote","");set("gVerdict","");
+  }
+  function stop(){
+    readId++;reading=false;
+    $("gFileA").value=$("gFileB").value="";
+  }
+  function clear(){
+    discard();stop();visited=true;editing=true;custom=false;backup=null;example="";pending=false;
+    fields(["","","","280","",false]);$("gHelp").open=false;
+    state();$("gRaw").focus();
+  }
+  function sample(key,reset=true){
+    if(reset && custom && !confirm(t("discard")))return;
+    const value=id=>examples["gap-"+id+(zh?"-zh":"")].trimEnd();
+    const two=key==="multi";
+    fields([value(two?"multi":"readings"),value(two?"notes":key==="mixed"?"both":"first"),
+      key==="revision"?value("revised"):"",reset?"280":$("gCap").value,
+      value(two?"keyword":"phrase"),reset?false:$("gAcross").checked]);
+    custom=false;example=key;backup=null;visited=true;
+    check();
+  }
+  function edit(blank=false){
+    if(models.length)backup={values:pack(),example,custom,selected:selected.map(v=>({...v}))};
+    if(blank&&example){
+      fields(["","","","280","",false]);example="";
+    }
+    stop();discard();pending=false;editing=true;state();$("gRaw").focus();
+  }
+  function cancel(){
+    if(!backup)return;
+    const b=backup;backup=null;fields(b.values);example=b.example;custom=b.custom;
+    check(b.selected);
+  }
+  function changed(id){
+    stop();pending=true;
+    if(["gFirst","gSecond","gRaw","gWatch"].includes(id)){example="";custom=true;}
+    discard();state();
+  }
+  function check(restore=null){
+    stop();discard();pending=false;
+    try{
+      const cap=$("gCap").value;
+      if(!/^(?:0|[1-9][0-9]{0,6})$/.test(cap))throw new G.Problem("option");
+      const texts=[$("gFirst").value];
+      if($("gSecond").value)texts.push($("gSecond").value);
+      const opts={watch:$("gWatch").value,cap:Number(cap),across:$("gAcross").checked};
+      const evaluated=texts.map(text=>G.inspect(text,$("gRaw").value,opts));
+      models=evaluated;
+      selected=restore||models.map(defaultPick);
+      backup=null;editing=false;
+    }catch(err){
+      failure=err instanceof G.Problem||err instanceof Anchor.Problem?err:"invalid";
+      editing=true;
+    }
+    state();
+  }
+  async function openFile(side,file){
+    if(!file)return;
+    const id=++readId;reading=true;discard();pending=false;state();
+    try{
+      if(file.size>Anchor.limits.text)throw new Anchor.Problem("size");
+      const data=await file.arrayBuffer();
+      if(id!==readId)return;
+      const doc=Anchor.prepare(Anchor.decode(data));
+      $(side).value=doc.text;custom=true;example="";
+    }catch(err){
+      if(id!==readId)return;
+      $(side).value="";custom=true;example="";
+      failure=err instanceof Anchor.Problem?err:"badFile";
+    }finally{
+      if(id===readId){stop();state();}
+    }
+  }
+  function drawQuote(labels){
+    const box=$("gQuotation");box.replaceChildren();
+    labels.forEach((part,i)=>{
+      if(i)box.append(node("span","[…]","gHook"));
+      box.append(document.createTextNode(part));
+    });
+  }
+  function current(i){
+    const model=models[i],s=selected[i];
+    return model?.ways?G.pick(model,s.rank,s.mode):null;
+  }
+  function explain(model){
+    const {ways,hidden,state}=model;
+    if(!ways)return t("miss");
+    if(state==="unchecked")return local("No phrase selected. Read the entire passage.","未指定查找词。请通读还原的完整引文。");
+    if(state==="every")return local("Every placement omits the phrase.","所有组合都省去了查找词。");
+    if(state==="none")return local("No omission contains this phrase.","省略内容中没有查找词。");
+    return local(hidden+" of "+ways+" placements omit the phrase.",ways+" 种组合中有 "+hidden+" 种省去了查找词。");
+  }
+  function snippet(model,choice){
+    const {doc}=model.source;
+    const root=node("div","","gBody"),text=node("div","","gText");
+    text.dir="auto";text.tabIndex=0;
+    const before=doc.slice(choice.start-64,choice.start).split(/\n[^\S\n]*\n/u).pop();
+    const after=doc.slice(choice.end,choice.end+64).split(/\n[^\S\n]*\n/u)[0];
+    const prefix=node("div",before,"gAround"),suffix=node("div",after,"gAround");
+    prefix.dir=suffix.dir="auto";
+    root.append(prefix,text,suffix);
+    for(const [i,piece] of choice.parts.entries()){
+      text.append(node("span",doc.slice(piece.start,piece.end),"gKept"));
+      const gap=choice.gaps[i];if(!gap)continue;
+      const hit=gap.hit;
+      if(gap.start===gap.end){
+        const zero=node("span","∅","gZero");
+        zero.title=local("Empty omission","此处未省去字符");text.append(zero);
+      }else if(hit){
+        if(gap.start<hit.start)text.append(node("span",doc.slice(gap.start,hit.start),"gCut"));
+        text.append(node("mark",doc.slice(hit.start,hit.end),"gHit"));
+        if(hit.end<gap.end)text.append(node("span",doc.slice(hit.end,gap.end),"gCut"));
+      }else text.append(node("span",doc.slice(gap.start,gap.end),"gCut"));
+    }
+    return root;
+  }
+  function go(i,s,action){
+    selected[i]=s;actionId++;render();
+    const target=$("gEdition"+i);
+    const el=target.querySelector("[data-control='"+action+"']");
+    if(el&&!el.disabled)el.focus({preventScroll:true});
+    else target.querySelector("h3").focus({preventScroll:true});
+  }
+  function paging(i,choice){
+    const model=models[i],set=selected[i];
+    const nav=node("div","","flex gPager");
+    const tag=(i?"B":"A")+" · ";
+    if(model.clear&&model.hidden){
+      const group=node("label"),select=node("select");
+      select.dataset.control="mode";
+      select.setAttribute("aria-label",tag+local("Which placements","筛选组合"));
+      for(const [mode,name,total] of [["all","count",model.ways],["hidden","hidden",model.hidden],["clear","away",model.clear]]){
+        const option=node("option",t(name)+" ("+total+")");
+        option.value=mode;select.append(option);
+      }
+      select.value=set.mode;
+      select.onchange=()=>go(i,{mode:select.value,rank:1n},"mode");
+      group.append(select);nav.append(group);
+    }
+    const prev=button("←",()=>go(i,{...set,rank:set.rank-1n},"prev"));
+    prev.dataset.control="prev";prev.disabled=set.rank<=1n;
+    prev.setAttribute("aria-label",tag+local("Previous placement","上一组"));
+    const input=node("input");
+    input.type="text";input.inputMode="numeric";input.autocomplete="off";input.maxLength=96;
+    input.dataset.control="number";
+    input.value=String(choice.number);
+    input.setAttribute("aria-label",tag+local("Placement number","组合序号"));
+    const label=node("label","","gNumber");label.append(input);
+    const jump=()=>{
+      if(!/^[1-9][0-9]{0,95}$/.test(input.value)||BigInt(input.value)>choice.total){
+        input.setAttribute("aria-invalid","true");
+        line.textContent=new G.Problem("rank").format(zh)+" 1 – "+choice.total;
+        return;
+      }
+      go(i,{...set,rank:BigInt(input.value)},"number");
+    };
+    const submit=button(local("Go","跳转"),jump);
+    submit.setAttribute("aria-label",tag+local("Go to placement","跳转到组合"));
+    input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();jump();}};
+    const next=button("→",()=>go(i,{...set,rank:set.rank+1n},"next"));
+    next.dataset.control="next";next.disabled=set.rank>=choice.total;
+    next.setAttribute("aria-label",tag+local("Next placement","下一组"));
+    const line=node("div",local("Placement ","组合 ")+choice.number+" / "+choice.total,"gStats");
+    line.setAttribute("role","status");
+    nav.append(prev,label,submit,next,line);
+    return nav;
+  }
+  function locateLabel(doc,where){
+    const at=doc.at(where);
+    return local("Line "+at.line+", column "+at.column,"第 "+at.line+" 行，第 "+at.column+" 列");
+  }
+  function threshold(model,i){
+    if(model.hiddenAt===null||model.clearAt===null)return null;
+    const details=node("div","","gThreshold");
+    details.append(node("h4",local("When does another reading become possible?","上限放宽 1 个字符，会增加哪种组合？")));
+    const {hiddenAt,clearAt}=model;
+    const edge=Math.max(hiddenAt,clearAt), text=hiddenAt===clearAt?
+      local("Both types first occur at the same cap.","两种组合在同一上限首次出现。"):
+      hiddenAt>clearAt?
+      local("A placement that hides this phrase first appears at "+edge+".","含查找词的省略首次出现在上限为 "+edge+" 时。"):
+      local("The first placement without this phrase appears at "+edge+".","不含查找词的省略首次出现在上限为 "+edge+" 时。");
+    const stats=node("p",local("Minimum with phrase ","含查找词至少 ")+hiddenAt+
+      " · "+local("Without ","不含至少 ")+clearAt);
+    details.append(stats,node("p",text));
+    const row=node("div","","flex");
+    for(const cap of [edge-1,edge]){
+      if(cap<0)continue;
+      const test=button(local("Set cap to ","上限设为 ")+cap,()=>{
+        $("gCap").value=String(cap);check();
+        $("gEdition"+i)?.querySelector("[data-cap='"+cap+"']")?.focus({preventScroll:true});
+      });
+      test.dataset.cap=String(cap);pressed(test,cap===model.cap);row.append(test);
+    }
+    details.append(row);return details;
+  }
+  function edition(model,i){
+    const id=i?"B":"A",choice=current(i),doc=model.source.doc;
+    const root=node("article","","sheet gEdition");root.id="gEdition"+i;
+    const head=node("div","","flex gSplit gTop");
+    const heading=node("h3",t(i?"second":"first"));heading.tabIndex=-1;
+    const severe=model.state==="every"||model.state==="missing";
+    const warn=severe||model.state==="some"||model.ways>1n;
+    head.append(heading,node("span",word(model.ways,"placement"," 种组合"),
+      "gCounts"+(severe?" warn all":warn?" warn":"")));
+    root.append(head,node("p",explain(model),"gFinding"+(model.hidden?" warn":"")));
+    if(model.ways>1n)root.append(paging(i,choice));
+    if(choice){
+      root.append(snippet(model,choice));
+      const gaps=choice.gaps.map(g=>g.end-g.start);
+      const position=node("div",locateLabel(doc,choice.start)+" · "+local("Omitted ","省去 ")+
+        gaps.join(" + ")+local(gaps.length===1&&gaps[0]===1?" character":" characters"," 个字符"),"gWhere");
+      root.append(position);
+    }
+    const detail=node("div","","gSnip");
+    if(model.minimum===null)detail.append(node("p",t("unavailable"),"gCaption"));
+    else{
+      const caption=node("div","","gCaption");
+      caption.append(local("Smallest possible cap ","最小上限 "),node("b",String(model.minimum)));
+      detail.append(caption);
+      if(model.cap!==model.minimum){
+        const tighten=button(local("Try a cap of ","用上限 ")+model.minimum+(zh?" 核对":""),()=>{
+          $("gCap").value=String(model.minimum);check();$("gCap").focus({preventScroll:true});
+        },"textBtn gTight");
+        tighten.setAttribute("aria-label",id+" · "+tighten.textContent+" · "+t("cap"));
+        detail.append(tighten);
+      }
+    }
+    root.append(detail);
+    const proof=threshold(model,i);
+    if(proof)root.append(proof);
+    const foot=node("div","","flex gFooter");
+    const save=button(t("saveMark"),()=>annotation(i),"soft");
+    save.setAttribute("aria-label",t("saveMark")+" · "+id);
+    save.dataset.save=id;
+    save.disabled=!choice||choice.end-choice.start>A.limits.quote;
+    const file=button(t("saveSource"),()=>download("source-"+id+".txt",doc.text,"text/plain"));
+    file.setAttribute("aria-label",t("saveSource")+" · "+id);
+    file.dataset.source=id;
+    if(choice&&save.disabled)root.append(node("p",t("tooLong"),"gCaption"));
+    foot.append(save,file);root.append(foot);
+    return root;
+  }
+  function render(){
+    const {verdict}=G.report(models);
+    drawQuote(models[0].source.parts);
+    set("gVerdict",t(verdict==="changed"?"compare":verdict));
+    set("gState",t(verdict==="missing"?"miss":verdict==="multiple"?"choose":models.length===2?"changed":"single"));
+    const box=$("gComparisons");
+    box.classList.toggle("gSolo",models.length===1);
+    box.replaceChildren(...models.map(edition));
+    show("gUseBoth",models.length===2);
+    const first=current(0);
+    $("gUseBoth").disabled=models.length!==2||!first||first.end-first.start>A.limits.quote;
+    set("gSaveExplain",t(models.length===2?"saveHelp":"oneHelp"));
+    show("gExportNote",false);set("gExportNote","");
+  }
+  const A=Anchor;
+  async function annotation(i){
+    const id=++actionId;
+    try{
+      const picked=current(i);
+      if(!picked)return;
+      const data=await G.annotation(models[i],picked);
+      if(id===actionId&&active())download("full-quote-"+(i?"B":"A")+".jsonld",packed(data),"application/ld+json");
+    }catch(err){
+      if(id!==actionId)return;
+      set("gExportNote",formatIssue(err instanceof A.Problem?err:"invalid"));show("gExportNote",true);
+    }
+  }
+  function translate(){
+    if(example&&models.length&&!editing&&!pending)sample(example,false);
+    else state();
+  }
+  function activate(on){
+    show("editionView",!on);show("omissionView",on);
+    if(on&&!visited)sample("revision");
+    else state();
+    window.scrollTo({top:0,behavior:"instant"});
+  }
+  function start(){
+    const deep=/^#(gaps|readings|multigap)(-zh)?$/.exec(location.hash);
+    if(!deep){state();return;}
+    zh=!!deep[2];
+    show("editionView",false);show("omissionView",true);
+    sample(deep[1]==="readings"?"mixed":deep[1]==="multigap"?"multi":"revision");
+  }
+  $("showHighlights").onclick=()=>activate(false);
+  $("showGaps").onclick=()=>activate(true);
+  $("gClear").onclick=clear;
+  $("gEdit").onclick=()=>edit(true);
+  $("gModify").onclick=()=>edit();
+  $("gCancel").onclick=cancel;
+  $("gRun").onclick=()=>check();
+  $("gCounts").onclick=()=>{if(models.length)download("duet-omissions.json",packed(G.report(models)),"application/json");};
+  $("gUseBoth").onclick=()=>{
+    const choice=current(0);
+    if(!choice||models.length!==2)return;
+    const {doc}=models[0].source, revision=models[1].source.doc;
+    const mark=A.mark(doc,choice.start,choice.end);
+    if(!canLeave())return;
+    empty();source=doc;marks=[mark];
+    $("original").value=doc.text;$("revision").value=revision.text;
+    activate(false);run(revision,true);
+  };
+  for(const id of controls){
+    $(id).oninput=()=>changed(id);
+    if(id==="gAcross")$(id).onchange=()=>{if(!editing)check();};
+    if(id==="gWatch"||id==="gCap")$(id).onkeydown=e=>{
+      if(e.key==="Enter"&&!e.isComposing){e.preventDefault();check();}
+    };
+  }
+  for(const [key,id] of [["A","gFirst"],["B","gSecond"]]){
+    $("gOpen"+key).onclick=()=>$("gFile"+key).click();
+    $("gFile"+key).onchange=()=>openFile(id,$("gFile"+key).files[0]);
+  }
+  for(const b of document.querySelectorAll("[data-demo-gap]"))b.onclick=()=>sample(b.dataset.demoGap);
+  return {translate,start};
+}
+
+const examples = {"original.txt":"Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 15 ms. The lamp was steady.\n\nCalibration. The scale reads 20 micrometres. Read the center line.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nAppendix. The spare lamp was blue. Check the label.\n","revised.txt":"Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nLens C. Thirty frames were kept. Noise was high.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 18 ms. The lamp was steady.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nCalibration. The scale reads\n20 micrometres. Read the center line.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nField note. Inspect the baseline. Repeat tomorrow.\n","resolved.txt":"Optics lab · bench record\nLens A. The focus stayed sharp. No refocus was needed.\n\nLens C. Thirty frames were kept. Noise was high.\n\nLens B. Thirty frames were kept. Noise was low.\n\nTrial run. Exposure was 15 ms. The lamp was steady.\n\nField note. Inspect the baseline. Repeat tomorrow.\n\nCalibration. The scale reads\n20 micrometres. Read the center line.\n\nControl run. Exposure was 15 ms. The frame was saved.\n\nAppendix. The spare lamp was blue. Check the label.\n","highlights.jsonld":"{\n  \"@context\": \"http://www.w3.org/ns/anno.jsonld\",\n  \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlights-rBhZJbxZgghfORswCrbZY8TShzTJ5m5SYtDK-ydH1r8\",\n  \"type\": \"AnnotationPage\",\n  \"items\": [\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-34-57\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"The focus stayed sharp.\",\n            \"prefix\": \"tics lab · bench record\\nLens A. \",\n            \"suffix\": \" No refocus was needed.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 34,\n            \"end\": 57\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-145-169\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"Thirty frames were kept.\",\n            \"prefix\": \"Lens B. \",\n            \"suffix\": \" Noise was low.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 145,\n            \"end\": 169\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-197-216\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"Exposure was 15 ms.\",\n            \"prefix\": \"Trial run. \",\n            \"suffix\": \" The lamp was steady.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 197,\n            \"end\": 216\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-252-283\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"The scale reads 20 micrometres.\",\n            \"prefix\": \"Calibration. \",\n            \"suffix\": \" Read the center line.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 252,\n            \"end\": 283\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-319-340\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"Inspect the baseline.\",\n            \"prefix\": \"Field note. \",\n            \"suffix\": \" Repeat tomorrow.\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 319,\n            \"end\": 340\n          }\n        ]\n      }\n    },\n    {\n      \"id\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4#highlight-369-393\",\n      \"type\": \"Annotation\",\n      \"motivation\": \"highlighting\",\n      \"target\": {\n        \"source\": \"ni:///sha-256;GJSzVeDUmKyV1ikExb7MjQ00bAZ8RN7-PL0Sb6yB-u4\",\n        \"selector\": [\n          {\n            \"type\": \"TextQuoteSelector\",\n            \"exact\": \"The spare lamp was blue.\",\n            \"prefix\": \"Appendix. \",\n            \"suffix\": \" Check the label.\\n\"\n          },\n          {\n            \"type\": \"TextPositionSelector\",\n            \"start\": 369,\n            \"end\": 393\n          }\n        ]\n      }\n    }\n  ]\n}\n","gap-readings":"The upgrade […] cut electricity use by 18%.\n","gap-readings-zh":"这次升级[…]耗电降低了 18%。\n","gap-first":"Workshop test · first edition\n\nThe upgrade alone cut electricity use by 18%. Measurements covered all six workstations.\n","gap-first-zh":"车间试验 · 初稿\n\n这次升级使六个工位合计耗电降低了 18%。记录期为一个月。\n","gap-revised":"Workshop test · corrected edition\n\nThe upgrade had no measurable effect. Replacing the motor cut electricity use by 18%. Measurements covered all six workstations.\n","gap-revised-zh":"车间试验 · 修订稿\n\n这次升级没有明显效果。更换电机后，耗电降低了 18%。记录期为一个月。\n","gap-both":"Workshop test · notebook excerpts\n\nThe upgrade alone cut electricity use by 18%. This was the initial estimate.\n\nThe upgrade had no measurable effect. Replacing the motor cut electricity use by 18%. This was the corrected estimate.\n","gap-both-zh":"车间试验 · 记录摘选\n\n这次升级使六个工位合计耗电降低了 18%。这是初步结果。\n\n这次升级没有明显效果。更换电机后，耗电降低了 18%。这是核对后的结果。\n","gap-phrase":"Replacing the motor\n","gap-phrase-zh":"更换电机\n","gap-multi":"The team […] tested […] samples.\n","gap-multi-zh":"实验组[…]测量了[…]样品。\n","gap-notes":"Measurements · afternoon run\n\nThe team first tested four pilot samples. The team later tested nine production samples.\n","gap-notes-zh":"测量记录 · 下午\n\n实验组先测量了四个预试验样品。实验组又测量了九个正式样品。\n","gap-keyword":"pilot\n","gap-keyword-zh":"预试验\n"};
 // Serialize only this static app before the first example or user input.
 const cleanPage = "<!doctype html>\n" + document.documentElement.outerHTML + "\n";
 const $ = id => document.getElementById(id);
@@ -1665,9 +2569,12 @@ function paint() {
 $("lang").onclick = () => {
   zh = !zh;
   paint();
+  gapPanel.translate();
 };
 compact.addEventListener("change", arrange);
+const gapPanel = setupGaps();
 arrange();
+gapPanel.start();
 paint();
 demo();
 

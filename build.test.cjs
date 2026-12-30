@@ -22,7 +22,7 @@ test("offline review is reproducible and pins a single local script and styleshe
     assert.ok(html.includes(tag + "-src 'sha256-" + hash + "'"));
     if (tag === "script") {
       assert.doesNotThrow(() => new vm.Script(content));
-      for (const file of ["src/anchor.cjs", "src/app.js", "LICENSE"]) assert.ok(content.includes(read(file)));
+      for (const file of ["src/anchor.cjs", "src/app.js", "src/gaps.cjs", "src/gaps-ui.js", "LICENSE"]) assert.ok(content.includes(read(file)));
     }
   }
 });

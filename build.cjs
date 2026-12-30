@@ -7,15 +7,21 @@ const hash = code => createHash("sha256").update(code).digest("base64");
 function build() {
   const examples = Object.fromEntries(["original.txt", "revised.txt", "resolved.txt", "highlights.jsonld"]
     .map(name => [name, read("examples/" + name)]));
+  for (const stem of ["readings","first","revised","both","phrase","multi","notes","keyword"]) {
+    for (const lang of ["","-zh"]) {
+      const key = stem + lang;
+      examples["gap-" + key] = read("examples/omissions/" + key + ".txt");
+    }
+  }
   const demo = JSON.stringify(examples).replaceAll("<", "\\u003c");
-  const css = "\n" + read("src/style.css");
+  const css = "\n" + read("src/style.css") + "\n" + read("src/gaps.css");
   const js = [
     "\n/*", read("LICENSE"), "*/", "(() => {", '"use strict";',
-    read("src/anchor.cjs"), "const examples = " + demo + ";",
+    read("src/anchor.cjs"), read("src/gaps.cjs"), read("src/gaps-ui.js"), "const examples = " + demo + ";",
     read("src/app.js"), "})();\n"
   ].join("\n");
   if (/<\/script/i.test(js) || /<\/style/i.test(css)) throw Error("Unexpected tag in bundled source");
-  const values = {CSS: css, CSS_HASH: hash(css), JS: js, JS_HASH: hash(js)};
+  const values = {GAP_VIEW: read("src/gaps.html"), CSS: css, CSS_HASH: hash(css), JS: js, JS_HASH: hash(js)};
   const template = read("src/index.html");
   for (const key of Object.keys(values)) {
     if (template.split("@@" + key + "@@").length !== 2) throw Error("Expected one marker for " + key);
